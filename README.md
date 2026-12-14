@@ -3,13 +3,15 @@
 
 # Micronaut Demo : la Station AOT-1
 
-Projet de démonstration des fonctionnalités de Micronaut, sous la forme d'une série en huit épisodes.
+Projet de démonstration des fonctionnalités de Micronaut, sous la forme d'une série d'épisodes qui assemblent une
+station orbitale, module par module.
 
 ## Sommaire
 
 - [Démarrer ici](#démarrer-ici)
 - [Le fil rouge : la Station AOT-1](#le-fil-rouge--la-station-aot-1)
-- [Les épisodes](#les-épisodes)
+- [La station](#la-station)
+- [Les explorations](#les-explorations)
 - [Pistes envisagées](#pistes-envisagées)
 
 ## Démarrer ici
@@ -18,27 +20,30 @@ Projet de démonstration des fonctionnalités de Micronaut, sous la forme d'une 
 
 | Outil | Version | Nécessaire pour |
 |---|---|---|
-| JDK | 25 | Tous les épisodes |
+| JDK | 25 | Tous les modules |
 | Maven | — | Inutile : le wrapper `./mvnw` est fourni |
-| Docker | — | Test Resources (base de données de l'épisode 4, stack d'observabilité de l'épisode 7) |
-| GraalVM | 25 | Compilation native (épisode 8) |
+| Docker | — | Test Resources (PostgreSQL ép. 9, MongoDB expl. 4, Kafka expl. 5), stack d'observabilité (ép. 14), Ollama (expl. 7) |
+| GraalVM | 25 | Compilation native (ép. 15) |
 
 ### Organisation du projet
 
-Chaque épisode est un **module Maven autonome** : l'épisode N reprend le code de l'épisode N‑1 et y ajoute sa brique.
-On peut donc commencer la lecture à n'importe quel épisode, lancer chaque module seul, et la CI teste chaque étape de
-la construction de la station.
+La série a deux formes de modules Maven, tous autonomes :
+
+- **Les épisodes de la station** (`epNN-…`) forment un tronc linéaire. Chacun reprend le code de l'épisode précédent
+  et y ajoute une section de la station. Le dernier compile la station complète en natif.
+- **Les explorations** (`explNN-…`) bifurquent. La station envoie une mission sur une planète : le module part d'un
+  épisode du tronc (colonne « Part de ») et explore une technologie qui n'a pas vocation à rester à bord. GraphQL,
+  MongoDB ou Kafka vivent ainsi dans leur propre module, sans alourdir la station.
 
 ```
 micronaut-demo/
 ├── ep01-noyau-central/
-├── ep02-sas-amarrage/
-├── ep03-baie-communication/
-├── ep04-archives-cryogeniques/
-├── ep05-boucliers-deflecteurs/
-├── ep06-controle-acces/
-├── ep07-balises-telemetriques/
-└── ep08-blindage-titane/
+├── ep02-tableau-de-bord/
+├── …
+├── ep15-blindage-titane/
+├── expl01-orbis/
+├── …
+└── expl07-oracula/
 ```
 
 ### Construire et tester l'ensemble
@@ -52,64 +57,98 @@ micronaut-demo/
 Depuis la racine :
 
 ```bash
-./mvnw -pl ep02-sas-amarrage mn:run
+./mvnw -pl ep04-sas-amarrage mn:run
 ```
 
 ### Ports
 
-Chaque épisode qui expose une API déclare son propre port (`micronaut.server.port`) : on peut en lancer plusieurs en
-même temps. L'épisode 1 n'a pas de serveur HTTP, donc pas de port.
+Chaque module qui expose une API déclare son propre port (`micronaut.server.port`) : on peut en lancer plusieurs en
+même temps. Les épisodes de la station utilisent `82NN`, les explorations `83NN`. Les modules sans serveur HTTP n'en
+ont pas.
 
-| Port | Épisode |
+| Port | Module |
 |---|---|
-| — | `ep01-noyau-central` (pas de serveur HTTP) |
-| `8202` | `ep02-sas-amarrage` |
-| `8203` | `ep03-baie-communication` |
-| `8204` | `ep04-archives-cryogeniques` |
-| `8205` | `ep05-boucliers-deflecteurs` |
-| `8206` | `ep06-controle-acces` |
-| `8207` | `ep07-balises-telemetriques` |
-| `8208` | `ep08-blindage-titane` |
+| — | `ep01-noyau-central`, `ep02-tableau-de-bord`, `ep03-circuits-derivation`, `expl06-rubra` (pas de serveur HTTP) |
+| `8204` | `ep04-sas-amarrage` |
+| `8205` | `ep05-quarantaine` |
+| `8206` | `ep06-manuel-de-bord` |
+| `8207` | `ep07-baie-communication` |
+| `8208` | `ep08-boucliers-deflecteurs` |
+| `8209` | `ep09-archives-cryogeniques` |
+| `8210` | `ep10-memoire-tampon` |
+| `8211` | `ep11-badge-equipage` |
+| `8212` | `ep12-controle-acces` |
+| `8213` | `ep13-horloge-mission` |
+| `8214` | `ep14-balises-telemetriques` |
+| `8215` | `ep15-blindage-titane` |
+| `8301` | `expl01-orbis` |
+| `8302` | `expl02-ferrum` |
+| `8303` | `expl03-tempestas` |
+| `8304` | `expl04-geode` |
+| `8305` | `expl05-echo` |
+| `8307` | `expl07-oracula` |
 
 ### Ce que la CI couvre, et ce qu'elle ne couvre pas
 
 La CI construit et teste chaque module en **mode JVM**. La compilation native GraalVM n'y est pas exécutée (temps de
 build) : elle se lance en local. Comme tout le propos de la série est de se passer de la réflexion, chaque module
-doit pouvoir compiler en natif au fil des épisodes, pas seulement à l'épisode 8 :
+doit pouvoir compiler en natif au fil des épisodes, pas seulement à l'épisode 15 :
 
 ```bash
-./mvnw -pl ep02-sas-amarrage package -Dpackaging=native-image
+./mvnw -pl ep04-sas-amarrage package -Dpackaging=native-image
 ```
 
 ## Le fil rouge : la Station AOT-1
 
 La Station AOT-1 est une station orbitale qu'on assemble module par module. Chaque épisode ajoute une section de la
 station, et chaque section illustre une fonctionnalité que Micronaut résout **à la compilation** plutôt qu'au
-démarrage : injection de dépendances, sérialisation, requêtes SQL, intercepteurs. La dernière étape fige la station en
-binaire natif.
+démarrage : injection de dépendances, sérialisation, requêtes SQL, intercepteurs. La dernière étape fige la station
+complète en binaire natif.
 
-## Les épisodes
+Depuis son orbite, la station envoie aussi des missions d'exploration. Chaque planète visitée est l'occasion d'essayer
+une technologie à part, sans l'embarquer définitivement à bord.
+
+## La station
+
+*Articles à venir, sauf mention contraire.* Chaque épisode part du précédent.
 
 | Épisode | Module de la station | Titre envisagé | Concept Micronaut et angle technique |
 |---|---|---|---|
-| [Ep. 1](ep01-noyau-central) | Le Noyau Central (Core) | Assemblage en cale sèche : poser le noyau de la Station AOT-1 | Injection de dépendances à la compilation (`@Singleton`, `BeanDefinition`). Découvrir sous le capot comment Micronaut génère les beans sans réflexion avant le lancement. |
-| [Ep. 2](ep02-sas-amarrage) | Le Sas d'Amarrage (API & Serde) | Ouvrir le sas : communiquer avec l'extérieur sans perdre d'oxygène | Contrôleurs REST (`@Controller`) et Micronaut Serde. Sérialisation/désérialisation JSON sans réflexion (alternative à Jackson Databind) pour économiser la RAM. |
-| [Ep. 3](ep03-baie-communication) | La Baie de Communication | Relais longue portée : interroger les sondes voisines | Client HTTP déclaratif (`@Client`). Créer des interfaces typées pour consommer des API externes (données télémétriques, météo spatiale). |
-| [Ep. 4](ep04-archives-cryogeniques) | Les Archives Cryogéniques | La salle des registres : stocker le journal de bord | Micronaut Data JDBC, migrations Flyway et Test Resources. Requêtes SQL générées à la compilation depuis les interfaces `CrudRepository`, sans réflexion ni proxy dynamique. |
-| [Ep. 5](ep05-boucliers-deflecteurs) | Les Boucliers Déflecteurs | Pluie de météorites : encaisser les pannes en orbite | Résilience (`@Retryable`, `@CircuitBreaker`, `@Fallback`) appliquée au client de l'épisode 3. Protéger la station quand un service externe ne répond plus. |
-| [Ep. 6](ep06-controle-acces) | Le Contrôle d'Accès | Filtrer les équipages au sas de sécurité | Micronaut Security JWT. Sécuriser les endpoints de commande de la station par rôles et jetons. |
-| [Ep. 7](ep07-balises-telemetriques) | Les Balises Télémétriques | Surveiller le pouls de la station en temps réel | Observabilité (Micrometer, health checks, OpenTelemetry). Exposer les métriques vitales (oxygène, énergie, latence) de la station. |
-| [Ep. 8](ep08-blindage-titane) | Le Blindage Titane (Final) | Compactage moléculaire : figer la Station AOT-1 en binaire natif | GraalVM Native Image et module `micronaut-aot`. Compiler toute la station en exécutable natif, en préparation du benchmark Spring Boot vs Quarkus vs Micronaut (partie 2). |
+| [Ép. 1](ep01-noyau-central) | Le Noyau Central | Assemblage en cale sèche : poser le noyau de la Station AOT-1 | Injection de dépendances à la compilation : `@Singleton`, `@Prototype`, qualifieurs, `@Factory`, cycle de vie, événements. Les classes `$Definition` générées sans réflexion. |
+| Ép. 2 | Le Tableau de Bord | Régler les instruments avant le décollage | Configuration : `application.yml`, `@ConfigurationProperties`, `@Value`, environnements et beans conditionnels (`@Requires`). |
+| Ép. 3 | Les Circuits de Dérivation | Dériver le courant : intercepter sans proxy | AOP à la compilation : annotations `@Around` et `MethodInterceptor` maison. La mécanique qu'utiliseront `@Retryable`, `@Cacheable` ou `@Secured`. |
+| Ép. 4 | Le Sas d'Amarrage | Ouvrir le sas : communiquer avec l'extérieur sans perdre d'oxygène | Contrôleurs REST (`@Controller`) et Micronaut Serde : JSON sans réflexion, alternative à Jackson Databind. |
+| Ép. 5 | La Quarantaine | Contrôle sanitaire au sas : refuser ce qui ne doit pas entrer | Validation générée à la compilation (`@Valid`, contraintes Jakarta, contrainte maison) et gestion d'erreurs centralisée (`ExceptionHandler`, `problem+json`). |
+| Ép. 6 | Le Manuel de Bord | Rédiger le manuel sans quitter le poste | OpenAPI générée à la compilation et Swagger UI, réponses d'erreur documentées. |
+| Ép. 7 | La Baie de Communication | Relais longue portée : interroger les sondes voisines | Client HTTP déclaratif (`@Client`) : interfaces typées dont l'implémentation est générée à la compilation. |
+| Ép. 8 | Les Boucliers Déflecteurs | Pluie de météorites : encaisser les pannes en orbite | Résilience (`@Retryable`, `@CircuitBreaker`, `@Fallback`) appliquée au client de l'épisode 7. |
+| Ép. 9 | Les Archives Cryogéniques | La salle des registres : stocker le journal de bord | Micronaut Data JDBC, migrations Flyway et Test Resources. Requêtes SQL générées à la compilation depuis les interfaces de repository. |
+| Ép. 10 | La Mémoire Tampon | Garder les relevés à portée de main | Cache avec Micronaut Cache (Caffeine) : `@Cacheable`, `@CacheInvalidate`, `@CachePut`. |
+| Ép. 11 | Le Badge d'Équipage | Présenter son badge au sas | Micronaut Security en Basic Auth : `@Secured`, règles d'accès par rôle, `AuthenticationProvider` avec des membres d'équipage en mémoire, puis en base. |
+| Ép. 12 | Le Contrôle d'Accès | Filtrer les équipages au sas de sécurité | Micronaut Security JWT : endpoint de login, jetons signés, rôles dans les claims, jeton de rafraîchissement. |
+| Ép. 13 | L'Horloge de Mission | Les rondes de l'équipage | Tâches planifiées : `@Scheduled` (`fixedRate`, `cron`), `TaskScheduler`, tâches non bloquantes. |
+| Ép. 14 | Les Balises Télémétriques | Surveiller le pouls de la station en temps réel | Observabilité : Micrometer, health checks, OpenTelemetry, stack Prometheus et Grafana. |
+| Ép. 15 | Le Blindage Titane (final) | Compactage moléculaire : figer la Station AOT-1 en binaire natif | GraalVM Native Image et module `micronaut-aot` : compiler la station complète en natif et mesurer les gains, en préparation du benchmark Spring Boot vs Quarkus vs Micronaut (partie 2). |
 
-*Articles à venir.*
+## Les explorations
+
+La station envoie une mission sur une planète. Chaque exploration part d'un épisode de la station et n'y revient pas.
+
+| Exploration | Part de | Planète | Titre envisagé | Concept Micronaut et angle technique |
+|---|---|---|---|---|
+| Expl. 1 | Ép. 9 | Orbis, la planète-bibliothèque | Interroger des archives extraterrestres à la carte | GraphQL avec `micronaut-graphql` : schéma, requêtes, mutations, résolution du N+1 par lot. |
+| Expl. 2 | Ép. 9 | Ferrum, l'avant-poste minier | Afficher l'état de la mine sur le terminal du poste | Rendu côté serveur avec Micronaut Views (templates, formulaires). |
+| Expl. 3 | Ép. 4 | Tempestas, la planète des orages | Garder le contact sous la tempête | Temps réel : WebSocket (`@ServerWebSocket`) et Server-Sent Events. |
+| Expl. 4 | Ép. 4 | Géode, la planète aux échantillons | Ranger des prélèvements qui ne se ressemblent pas | Micronaut Data MongoDB : documents, sous-documents, requêtes dérivées et Test Resources. |
+| Expl. 5 | Ép. 9 | Écho, la lune relais | Transmettre sans attendre de réponse | Messaging avec Micronaut Kafka : `@KafkaClient`, `@KafkaListener`, reprise sur erreur et Test Resources. |
+| Expl. 6 | Ép. 1 | Rubra, la planète rouge | Piloter le rover au clavier | Application en ligne de commande avec Micronaut Picocli. |
+| Expl. 7 | Ép. 9 | Oracula, la planète des ruines | Consulter l'oracle des ruines | Micronaut LangChain4j : service IA déclaratif, outils branchés sur les archives, LLM local avec Ollama. |
 
 ## Pistes envisagées
 
-Sujets à intégrer dans un épisode existant ou à traiter à part :
+Sujets qui pourraient rejoindre la série plus tard :
 
-- **Configuration et beans conditionnels** (épisode dédié, à placer dans la série) : `@ConfigurationProperties`, `@Requires`, environnements.
-- **AOP à la compilation** : `@Around` et intercepteurs, la mécanique derrière `@Retryable` et `@CircuitBreaker`.
-- **Tests** : `@MicronautTest` et Test Resources (l'équivalent des Dev Services de Quarkus).
-- **Validation, gestion d'erreurs et OpenAPI** : validation à la compilation, `ExceptionHandler` et `problem+json`, OpenAPI générée au build.
 - **Micronaut Data R2DBC** : version réactive des Archives Cryogéniques.
-- **OAuth2** : suite du Contrôle d'Accès.
+- **OAuth2 et OpenID Connect** : suite du Contrôle d'Accès, avec un fournisseur d'identité externe.
+- **gRPC** : une autre façon de faire parler la station avec une base au sol, en exploration.
+- **Internationalisation** : `MessageSource` et messages traduits.

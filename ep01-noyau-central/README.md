@@ -156,7 +156,7 @@ pas : il hérite de `micronaut-parent`, qui le configure déjà dans le `maven-c
 ```
 
 `combine.children="append"` permet aux modules d'ajouter leurs propres processeurs (Serde, Data, validation…)
-sans écraser celui-ci : on s'en servira dès l'épisode 2.
+sans écraser celui-ci : on s'en servira dès l'épisode 4, avec Micronaut Serde.
 
 ### Les classes générées
 
@@ -242,5 +242,4 @@ ep01-noyau-central/
 
 ## Et après ?
 
-L'épisode 2 ouvre le sas d'amarrage : un premier `@Controller` et Micronaut Serde, pour communiquer avec
-l'extérieur sans réflexion.
+L'épisode 2 règle le tableau de bord : configuration, environnements et beans conditionnels (`@Requires`).
