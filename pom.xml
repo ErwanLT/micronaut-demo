@@ -25,6 +25,8 @@
 
     <modules>
         <!-- Un module autonome par épisode, ajouté au fil de la série. -->
+        <module>ep01-noyau-central</module>
+        <module>ep02-tableau-de-bord</module>
     </modules>
 
     <properties>
@@ -34,5 +36,40 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
     </properties>
+
+    <build>
+        <pluginManagement>
+            <plugins>
+                <!--
+                    Le jar exécutable (uber jar) fusionne toutes les dépendances. Plusieurs d'entre elles embarquent
+                    les mêmes fichiers de licence, de manifeste ou de module : shade n'en garde qu'un et prévient.
+                    Ces fichiers ne servent pas à l'exécution, on les écarte pour garder un build sans avertissement.
+                    Les filtres s'ajoutent à ceux de micronaut-parent (fichiers de signature, module-info.class).
+                -->
+                <plugin>
+                    <groupId>org.apache.maven.plugins</groupId>
+                    <artifactId>maven-shade-plugin</artifactId>
+                    <executions>
+                        <execution>
+                            <id>default-shade</id>
+                            <configuration>
+                                <filters combine.children="append">
+                                    <filter>
+                                        <artifact>*:*</artifact>
+                                        <excludes>
+                                            <exclude>META-INF/MANIFEST.MF</exclude>
+                                            <exclude>META-INF/NOTICE*</exclude>
+                                            <exclude>META-INF/LICENSE*</exclude>
+                                            <exclude>META-INF/versions/*/module-info.class</exclude>
+                                        </excludes>
+                                    </filter>
+                                </filters>
+                            </configuration>
+                        </execution>
+                    </executions>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+    </build>
 
 </project>

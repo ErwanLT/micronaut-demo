@@ -24,3 +24,5 @@ hs_err_pid*
 replay_pid*
 
 /.idea
+/ep01-noyau-central/target/
+/ep02-tableau-de-bord/target/
