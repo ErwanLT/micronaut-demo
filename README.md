@@ -57,11 +57,12 @@ Depuis la racine :
 
 ### Ports
 
-Chaque épisode déclare son propre port (`micronaut.server.port`) : on peut en lancer plusieurs en même temps.
+Chaque épisode qui expose une API déclare son propre port (`micronaut.server.port`) : on peut en lancer plusieurs en
+même temps. L'épisode 1 n'a pas de serveur HTTP, donc pas de port.
 
 | Port | Épisode |
 |---|---|
-| `8201` | `ep01-noyau-central` |
+| — | `ep01-noyau-central` (pas de serveur HTTP) |
 | `8202` | `ep02-sas-amarrage` |
 | `8203` | `ep03-baie-communication` |
 | `8204` | `ep04-archives-cryogeniques` |
@@ -106,7 +107,7 @@ binaire natif.
 
 Sujets à intégrer dans un épisode existant ou à traiter à part :
 
-- **Configuration et beans conditionnels** : `@ConfigurationProperties`, `@Requires`, environnements.
+- **Configuration et beans conditionnels** (épisode dédié, à placer dans la série) : `@ConfigurationProperties`, `@Requires`, environnements.
 - **AOP à la compilation** : `@Around` et intercepteurs, la mécanique derrière `@Retryable` et `@CircuitBreaker`.
 - **Tests** : `@MicronautTest` et Test Resources (l'équivalent des Dev Services de Quarkus).
 - **Validation, gestion d'erreurs et OpenAPI** : validation à la compilation, `ExceptionHandler` et `problem+json`, OpenAPI générée au build.
