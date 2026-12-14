@@ -115,7 +115,7 @@ une technologie à part, sans l'embarquer définitivement à bord.
 | Épisode | Module de la station | Titre envisagé | Concept Micronaut et angle technique |
 |---|---|---|---|
 | [Ép. 1](ep01-noyau-central) | Le Noyau Central | Assemblage en cale sèche : poser le noyau de la Station AOT-1 | Injection de dépendances à la compilation : `@Singleton`, `@Prototype`, qualifieurs, `@Factory`, cycle de vie, événements. Les classes `$Definition` générées sans réflexion. |
-| Ép. 2 | Le Tableau de Bord | Régler les instruments avant le décollage | Configuration : `application.yml`, `@ConfigurationProperties`, `@Value`, environnements et beans conditionnels (`@Requires`). |
+| [Ép. 2](ep02-tableau-de-bord) | Le Tableau de Bord | Régler les instruments avant le décollage | Configuration : `application.yml`, `@ConfigurationProperties`, `@Value`, environnements et beans conditionnels (`@Requires`). |
 | Ép. 3 | Les Circuits de Dérivation | Dériver le courant : intercepter sans proxy | AOP à la compilation : annotations `@Around` et `MethodInterceptor` maison. La mécanique qu'utiliseront `@Retryable`, `@Cacheable` ou `@Secured`. |
 | Ép. 4 | Le Sas d'Amarrage | Ouvrir le sas : communiquer avec l'extérieur sans perdre d'oxygène | Contrôleurs REST (`@Controller`) et Micronaut Serde : JSON sans réflexion, alternative à Jackson Databind. |
 | Ép. 5 | La Quarantaine | Contrôle sanitaire au sas : refuser ce qui ne doit pas entrer | Validation générée à la compilation (`@Valid`, contraintes Jakarta, contrainte maison) et gestion d'erreurs centralisée (`ExceptionHandler`, `problem+json`). |

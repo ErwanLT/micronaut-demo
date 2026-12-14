@@ -26,6 +26,7 @@
     <modules>
         <!-- Un module autonome par épisode, ajouté au fil de la série. -->
         <module>ep01-noyau-central</module>
+        <module>ep02-tableau-de-bord</module>
     </modules>
 
     <properties>
