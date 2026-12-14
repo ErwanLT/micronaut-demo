@@ -1,0 +1,9 @@
+* text=auto
+
+# Scripts Windows : CRLF obligatoire pour cmd.exe
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Scripts shell : LF obligatoire
+mvnw text eol=lf
+*.sh text eol=lf

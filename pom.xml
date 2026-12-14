@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Le parent Micronaut fournit la BOM de la plateforme (versions de tous les modules Micronaut),
+        la configuration du compilateur et le micronaut-maven-plugin (mn:run, native-image, AOT).
+        Chaque épisode hérite de ce POM.
+    -->
+    <parent>
+        <groupId>io.micronaut.platform</groupId>
+        <artifactId>micronaut-parent</artifactId>
+        <version>5.2.10</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>fr.eletutour</groupId>
+    <artifactId>micronaut-demo</artifactId>
+    <version>1.0-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <name>Micronaut Demo : la Station AOT-1</name>
+
+    <modules>
+        <!-- Un module autonome par épisode, ajouté au fil de la série. -->
+    </modules>
+
+    <properties>
+        <jdk.version>25</jdk.version>
+        <release.version>25</release.version>
+        <micronaut.version>5.2.10</micronaut.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+    </properties>
+
+</project>
