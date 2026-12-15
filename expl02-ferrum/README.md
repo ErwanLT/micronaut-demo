@@ -30,6 +30,8 @@ Docker doit tourner (Test Resources démarre PostgreSQL) :
 
 Puis ouvrir http://localhost:8302/mine.
 
+![La page /mine au démarrage : trois filons, leur jauge d'épuisement et le formulaire](captures/mine.png)
+
 ## Les concepts, un par un
 
 ### Un template vérifié à la compilation
@@ -57,6 +59,9 @@ un `clean`, ou toucher le record.
 Le contrôleur produit `text/html`. Micronaut Views (module JStachio) choisit l'écrivain qui sait rendre un type
 `@JStache` ; le contrôleur ne manipule ni template ni moteur. Le contenu inséré dans la page est échappé : une saisie
 `<script>alert(1)</script>` devient `&lt;script&gt;alert(1)&lt;/script&gt;`, et l'apostrophe d'un message `&#x27;`.
+Le navigateur affiche donc la balise comme du texte, dans le message d'erreur comme dans le champ :
+
+![Une saisie <script> affichée comme du texte, sans être exécutée](captures/saisie-echappee.png)
 
 ### Le formulaire
 
@@ -69,6 +74,11 @@ POST /mine/extractions   (application/x-www-form-urlencoded : filon, tonnes)
 - **Refusé** : statut **422**, et la même page en HTML avec la liste des erreurs et la saisie conservée. Un mineur
   devant son navigateur ne lirait pas une réponse problem+json : la validation est faite dans le contrôleur, avec des
   messages pour lui (filon inconnu, tonnage illisible, nul ou négatif, réserve insuffisante).
+
+Après une extraction acceptée de 6 t sur la Veine Rouille (37 t extraites sur 40), une déclaration de 10 t est
+refusée. La page revient avec l'erreur, le filon toujours sélectionné et les 10 t encore dans le champ :
+
+![Extraction refusée : le filon Veine Rouille n'a plus que 3 t](captures/reserve-insuffisante.png)
 
 La réserve est vérifiée dans la requête SQL elle-même :
 
