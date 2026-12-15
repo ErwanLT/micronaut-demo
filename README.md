@@ -22,7 +22,7 @@ station orbitale, module par module.
 |---|---|---|
 | JDK | 25 | Tous les modules |
 | Maven | — | Inutile : le wrapper `./mvnw` est fourni |
-| Docker | — | Test Resources (PostgreSQL ép. 9 et 10, MongoDB expl. 4, Kafka expl. 5), stack d'observabilité (ép. 14), Ollama (expl. 7) |
+| Docker | — | Test Resources (PostgreSQL ép. 9 à 15, MongoDB expl. 4, Kafka expl. 5), stack d'observabilité (ép. 14 et 15), Ollama (expl. 7) |
 | GraalVM | 25 | Compilation native (ép. 15) |
 
 ### Organisation du projet
@@ -124,11 +124,11 @@ une technologie à part, sans l'embarquer définitivement à bord.
 | [Ép. 8](ep08-boucliers-deflecteurs) | Les Boucliers Déflecteurs | Pluie de météorites : encaisser les pannes en orbite | Résilience (`@Retryable`, `@CircuitBreaker`, `@Fallback`) appliquée au client de l'épisode 7. |
 | [Ép. 9](ep09-archives-cryogeniques) | Les Archives Cryogéniques | La salle des registres : stocker le journal de bord | Micronaut Data JDBC, migrations Flyway et Test Resources. Requêtes SQL générées à la compilation depuis les interfaces de repository. |
 | [Ép. 10](ep10-memoire-tampon) | La Mémoire Tampon | Garder les relevés à portée de main | Cache avec Micronaut Cache (Caffeine) : `@Cacheable`, `@CacheInvalidate`, `@CachePut`. |
-| Ép. 11 | Le Badge d'Équipage | Présenter son badge au sas | Micronaut Security en Basic Auth : `@Secured`, règles d'accès par rôle, `AuthenticationProvider` avec des membres d'équipage en mémoire, puis en base. |
-| Ép. 12 | Le Contrôle d'Accès | Filtrer les équipages au sas de sécurité | Micronaut Security JWT : endpoint de login, jetons signés, rôles dans les claims, jeton de rafraîchissement. |
-| Ép. 13 | L'Horloge de Mission | Les rondes de l'équipage | Tâches planifiées : `@Scheduled` (`fixedRate`, `cron`), `TaskScheduler`, tâches non bloquantes. |
-| Ép. 14 | Les Balises Télémétriques | Surveiller le pouls de la station en temps réel | Observabilité : Micrometer, health checks, OpenTelemetry, stack Prometheus et Grafana. |
-| Ép. 15 | Le Blindage Titane (final) | Compactage moléculaire : figer la Station AOT-1 en binaire natif | GraalVM Native Image et module `micronaut-aot` : compiler la station complète en natif et mesurer les gains, en préparation du benchmark Spring Boot vs Quarkus vs Micronaut (partie 2). |
+| [Ép. 11](ep11-badge-equipage) | Le Badge d'Équipage | Présenter son badge au sas | Micronaut Security en Basic Auth : `@Secured`, règles d'accès par rôle, `AuthenticationProvider` avec des membres d'équipage en mémoire, puis en base. |
+| [Ép. 12](ep12-controle-acces) | Le Contrôle d'Accès | Filtrer les équipages au sas de sécurité | Micronaut Security JWT : endpoint de login, jetons signés, rôles dans les claims, jeton de rafraîchissement. |
+| [Ép. 13](ep13-horloge-mission) | L'Horloge de Mission | Les rondes de l'équipage | Tâches planifiées : `@Scheduled` (`fixedDelay` mesuré contre `fixedRate`, `cron`), `TaskScheduler` pour un rappel programmé à la demande, pool `scheduled`. |
+| [Ép. 14](ep14-balises-telemetriques) | Les Balises Télémétriques | Surveiller le pouls de la station en temps réel | Observabilité : Micrometer, health checks, OpenTelemetry, stack Prometheus, Jaeger et Grafana. |
+| [Ép. 15](ep15-blindage-titane) | Le Blindage Titane (final) | Compactage moléculaire : figer la Station AOT-1 en binaire natif | GraalVM Native Image et module `micronaut-aot` : compiler la station complète en natif et mesurer les gains, en préparation du benchmark Spring Boot vs Quarkus vs Micronaut (partie 2). |
 
 ## Les explorations
 

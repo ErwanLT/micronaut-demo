@@ -1,0 +1,5 @@
+# Environnement « test », activé par @MicronautTest : un port libre au hasard,
+# pour que les tests passent même si la station tourne déjà sur 8204.
+micronaut:
+  server:
+    port: -1

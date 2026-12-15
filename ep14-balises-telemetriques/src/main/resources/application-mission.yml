@@ -1,0 +1,6 @@
+station:
+  niveau-alerte: ORANGE
+  sondes-au-decollage: 3
+
+mission:
+  nom: ORBIS-1

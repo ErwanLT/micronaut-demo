@@ -35,6 +35,11 @@
         <module>ep08-boucliers-deflecteurs</module>
         <module>ep09-archives-cryogeniques</module>
         <module>ep10-memoire-tampon</module>
+        <module>ep11-badge-equipage</module>
+        <module>ep12-controle-acces</module>
+        <module>ep13-horloge-mission</module>
+        <module>ep14-balises-telemetriques</module>
+        <module>ep15-blindage-titane</module>
     </modules>
 
     <properties>

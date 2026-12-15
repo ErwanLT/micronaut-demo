@@ -1,0 +1,16 @@
+# Environnement « test », activé par @MicronautTest : un port libre au hasard,
+# pour que les tests passent même si la station tourne déjà sur 8204.
+micronaut:
+  server:
+    port: -1
+
+# Ép. 13 : en test, la ronde des sondes ne part pas toute seule (elle fausserait les compteurs d'appels des tests
+# de la baie). HorlogeMissionTest la remet à 200 ms.
+station:
+  horloge:
+    ronde-sondes: 1h
+
+# Ép. 14 : pas d'export OTLP en test. Les spans partent dans un exporteur en mémoire (SpansEnMemoire).
+otel:
+  traces:
+    exporter: none

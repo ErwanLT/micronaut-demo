@@ -1,0 +1,89 @@
+# Les endpoints de Micronaut Security n'ont pas de contrôleur dans le code de la station : le processeur OpenAPI ne
+# les voit pas. Ce fichier les décrit, et micronaut.openapi.additional.files le fusionne dans le manuel de bord.
+openapi: 3.0.1
+info:
+  title: Station AOT-1
+  version: "1.0"
+paths:
+  /login:
+    post:
+      tags:
+        - Équipage
+      summary: Échanger son badge contre des jetons
+      operationId: login
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Badge.Connexion"
+      responses:
+        "200":
+          description: Jeton d'accès (15 minutes) et jeton de rafraîchissement
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Jetons"
+        "401":
+          description: Identifiant ou mot de passe refusé
+  /oauth/access_token:
+    post:
+      tags:
+        - Équipage
+      summary: Obtenir un nouveau jeton d'accès avec le jeton de rafraîchissement
+      operationId: rafraichir
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Badge.Rafraichissement"
+      responses:
+        "200":
+          description: Nouveau jeton d'accès
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Jetons"
+        "400":
+          description: "Jeton de rafraîchissement inconnu ou révoqué (error: invalid_grant)"
+components:
+  schemas:
+    Badge.Connexion:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          example: vega
+        password:
+          type: string
+          format: password
+    Badge.Rafraichissement:
+      type: object
+      required: [grant_type, refresh_token]
+      properties:
+        grant_type:
+          type: string
+          enum: [refresh_token]
+        refresh_token:
+          type: string
+    Jetons:
+      type: object
+      properties:
+        username:
+          type: string
+        roles:
+          type: array
+          items:
+            type: string
+        access_token:
+          type: string
+        refresh_token:
+          type: string
+        token_type:
+          type: string
+          example: Bearer
+        expires_in:
+          type: integer
+          example: 900
