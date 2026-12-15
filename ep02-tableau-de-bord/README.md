@@ -1,5 +1,7 @@
 # Épisode 2 : le Tableau de Bord 🧭
 
+![Couverture — Épisode 2 : le Tableau de Bord](cover.jpg)
+
 > *« Avant le décollage, on ne tourne pas des vis au hasard : on règle les instruments selon la mission.
 > La station lit son plan de vol, et chaque cadran prend la bonne valeur. »*
 
