@@ -1,5 +1,7 @@
 # Épisode 9 : les Archives Cryogéniques 🧊
 
+![Couverture — Épisode 9 : les Archives Cryogéniques](cover.jpg)
+
 > *« Jusqu'ici, la station oubliait tout à chaque redémarrage. Les archives cryogéniques gardent le journal de bord
 > au froid : la séquence d'allumage, chaque arrivée et chaque départ au sas, et les notes de l'équipage. »*
 
