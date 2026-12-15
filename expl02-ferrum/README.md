@@ -1,5 +1,7 @@
 # Exploration 2 : Ferrum, l'avant-poste minier ⛏️
 
+![Couverture — Exploration 2 : Ferrum, l'avant-poste minier](cover.jpg)
+
 > *« Les mineurs de Ferrum n'ont pas de client JSON. Ils ont un vieux terminal, un navigateur, et un formulaire. »*
 
 Deuxième exploration de la Station AOT-1. Elle part des archives cryogéniques (**ép. 9**) et affiche l'état d'une
