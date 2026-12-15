@@ -1,5 +1,7 @@
 # Épisode 10 : la Mémoire Tampon 🧠
 
+![Couverture — Épisode 10 : la Mémoire Tampon](cover.jpg)
+
 > *« Consulter les archives, c'est descendre en chambre froide à chaque fois. La mémoire tampon garde sous la main
 > les rubriques déjà lues, et l'archiviste la tient à jour à chaque écriture. »*
 
