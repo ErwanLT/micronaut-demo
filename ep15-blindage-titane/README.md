@@ -1,5 +1,7 @@
 # Épisode 15 : le Blindage Titane 🛡️
 
+![Couverture — Épisode 15 : le Blindage Titane](cover.jpg)
+
 > *« Compactage moléculaire : la station entière, figée en un seul binaire. Reste à mesurer ce que le blindage
 > apporte vraiment, et ce qu'il coûte. »*
 
