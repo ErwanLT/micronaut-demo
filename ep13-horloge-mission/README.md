@@ -1,5 +1,7 @@
 # Épisode 13 : l'Horloge de Mission ⏱️
 
+![Couverture — Épisode 13 : l'Horloge de Mission](cover.jpg)
+
 > *« Jusqu'ici, la station ne faisait rien qu'on ne lui demande. Désormais, elle a une horloge : elle fait sa ronde,
 > elle fait le ménage la nuit, et elle n'oublie pas qu'un vaisseau devait repartir. »*
 
