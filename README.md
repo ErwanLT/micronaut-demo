@@ -98,12 +98,28 @@ ont pas.
 La CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) construit et teste chaque module en **mode JVM**,
 à chaque push sur `main` et à chaque pull request. Un job par module, en parallèle : la liste est lue dans le
 `pom.xml` racine. La compilation native GraalVM n'y est pas exécutée (temps de
-build) : elle se lance en local. Comme tout le propos de la série est de se passer de la réflexion, chaque module
-doit pouvoir compiler en natif au fil des épisodes, pas seulement à l'épisode 15 :
+build) : elle se lance en local. Comme tout le propos de la série est de se passer de la réflexion, chaque épisode
+de la station doit pouvoir compiler en natif au fil du tronc, pas seulement à l'épisode 15 :
 
 ```bash
 ./mvnw -pl ep04-sas-amarrage package -Dpackaging=native-image
 ```
+
+Les explorations ne prennent pas cet engagement : aucune n'a été essayée en image native, et chacune le dit dans son
+README.
+
+Un job de la CI contrôle aussi la **dérive du code hérité**. Chaque module recopie son module source (l'épisode
+précédent, ou l'épisode de départ d'une exploration) : un correctif dans un fichier hérité doit donc être recopié dans
+tous les modules qui en descendent. [`scripts/derive.sh`](scripts/derive.sh) compare chaque fichier hérité à sa
+source. Les écarts voulus sont listés dans [`scripts/derive-acceptee.tsv`](scripts/derive-acceptee.tsv), avec
+l'empreinte de leur diff et leur raison. Si l'un des deux côtés change, le contrôle échoue. Après une modification
+voulue :
+
+```bash
+scripts/derive.sh --accepter
+```
+
+Il reste alors à relire la liste et à écrire la raison des nouveaux écarts.
 
 ## Le fil rouge : la Station AOT-1
 

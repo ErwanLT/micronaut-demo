@@ -24,6 +24,16 @@ jobs:
           echo "liste=$liste" >> "$GITHUB_OUTPUT"
           echo "$liste"
 
+  # Le code hérité d'un épisode ne doit pas diverger en silence entre les modules qui le recopient.
+  derive:
+    runs-on: ubuntu-latest
+    name: dérive du code hérité
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Comparer chaque module à son module source
+        run: scripts/derive.sh
+
   verify:
     needs: modules
     runs-on: ubuntu-latest

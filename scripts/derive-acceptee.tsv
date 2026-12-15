@@ -1,0 +1,82 @@
+# Écarts voulus entre un module et son module source. Généré par scripts/derive.sh --accepter :
+# seule la dernière colonne s'écrit à la main. module, chemin sous src/, source, empreinte du diff, raison.
+ep02-tableau-de-bord	main/java/fr/eletutour/station/noyau/SequenceAllumage.java	ep01-noyau-central	3b9708f94753	Ép. 2 : la séquence lit la configuration (StationProperties, @Value) et le badge de mission.
+ep02-tableau-de-bord	main/java/fr/eletutour/station/noyau/energie/PanneauxSolaires.java	ep01-noyau-central	0328f993e82a	Ép. 2 : nom et puissance injectés depuis la configuration (@Property).
+ep02-tableau-de-bord	main/java/fr/eletutour/station/noyau/energie/ReacteurFusion.java	ep01-noyau-central	961f8c8febe0	Ép. 2 : nom et puissance injectés depuis la configuration (@Property).
+ep02-tableau-de-bord	test/java/fr/eletutour/station/noyau/SequenceAllumageTest.java	ep01-noyau-central	e630d7154036	Ép. 2 : le test vérifie les étapes nourries par la configuration et le badge de mission.
+ep03-circuits-derivation	main/java/fr/eletutour/station/noyau/SequenceAllumage.java	ep02-tableau-de-bord	bcabdffc576e	Ép. 3 : méthodes annotées @Derivation (intercepteur AOP).
+ep03-circuits-derivation	main/java/fr/eletutour/station/noyau/energie/PanneauxSolaires.java	ep02-tableau-de-bord	4bacdcd02691	Ép. 3 : méthodes annotées @Derivation (intercepteur AOP).
+ep03-circuits-derivation	main/java/fr/eletutour/station/noyau/energie/ReacteurFusion.java	ep02-tableau-de-bord	c437dc0ae719	Ép. 3 : méthodes annotées @Derivation (intercepteur AOP).
+ep04-sas-amarrage	main/java/fr/eletutour/station/noyau/Application.java	ep03-circuits-derivation	absent:4273c7b20ec3	Ép. 4 : le point d'entrée passe du paquet noyau à fr.eletutour.station et démarre le serveur HTTP.
+ep04-sas-amarrage	main/java/fr/eletutour/station/noyau/SequenceAllumage.java	ep03-circuits-derivation	00fc4f6bd9d6	Ép. 4 : la séquence garde les identifiants des sondes lancées pour l'état de la station.
+ep04-sas-amarrage	main/resources/application.yml	ep03-circuits-derivation	214acd13494b	Ép. 4 : premier serveur HTTP, nom d'application et port 8204.
+ep04-sas-amarrage	test/java/fr/eletutour/station/noyau/DefinitionsGenereesTest.java	ep03-circuits-derivation	46f006e32d8b	Ép. 4 : le test vérifie les introspections Serde au lieu de l'absence de serveur HTTP.
+ep05-quarantaine	main/resources/application.yml	ep04-sas-amarrage	b55ff3cc7688	Ép. 5 : port 8205 et nombre de quais du sas.
+ep05-quarantaine	test/java/fr/eletutour/station/noyau/DefinitionsGenereesTest.java	ep04-sas-amarrage	60813dff68de	Ép. 5 : le test vérifie les contraintes de validation générées.
+ep06-manuel-de-bord	main/java/fr/eletutour/station/Application.java	ep05-quarantaine	3a8dd22b5332	Ép. 6 : @OpenAPIDefinition pour le manuel de bord.
+ep06-manuel-de-bord	main/java/fr/eletutour/station/sas/controller/AmarrageController.java	ep05-quarantaine	f0eb7028c65b	Ép. 6 : annotations OpenAPI (@Operation, @ApiResponse).
+ep06-manuel-de-bord	main/java/fr/eletutour/station/sas/controller/StationController.java	ep05-quarantaine	4d4a3c81d329	Ép. 6 : annotations OpenAPI (@Tag, @Operation).
+ep06-manuel-de-bord	main/java/fr/eletutour/station/sas/dto/Amarrage.java	ep05-quarantaine	2ba4b82802e9	Ép. 6 : @Schema pour le manuel de bord.
+ep06-manuel-de-bord	main/java/fr/eletutour/station/sas/dto/DemandeAmarrage.java	ep05-quarantaine	1d6956be5e68	Ép. 6 : @Schema pour le manuel de bord.
+ep06-manuel-de-bord	main/java/fr/eletutour/station/sas/dto/EtatStation.java	ep05-quarantaine	9c914583647e	Ép. 6 : @Schema pour le manuel de bord.
+ep06-manuel-de-bord	main/java/fr/eletutour/station/sas/erreur/ProblemeAmarrage.java	ep05-quarantaine	da70aa7704a0	Ép. 6 : @Schema pour le manuel de bord.
+ep06-manuel-de-bord	main/resources/application.yml	ep05-quarantaine	13726890d1c2	Ép. 6 : port 8206 et ressources statiques Swagger UI.
+ep07-baie-communication	main/resources/application.yml	ep06-manuel-de-bord	7421a873ca40	Ép. 7 : port 8207 et service HTTP des sondes voisines.
+ep08-boucliers-deflecteurs	main/java/fr/eletutour/station/communication/BaieCommunication.java	ep07-baie-communication	cffa42591eaf	Ép. 8 : mémoire des relevés et tableau du bouclier (repli, disjoncteur).
+ep08-boucliers-deflecteurs	main/java/fr/eletutour/station/communication/BaieCommunicationController.java	ep07-baie-communication	7754eb31dbba	Ép. 8 : routes regroupées sous /baie (/releves, /releves/{indicatif}) et 503 documenté quand les sondes sont injoignables.
+ep08-boucliers-deflecteurs	main/java/fr/eletutour/station/communication/SondesVoisinesClient.java	ep07-baie-communication	3f74e9f3ed78	Ép. 8 : client @Recoverable avec repli.
+ep08-boucliers-deflecteurs	main/java/fr/eletutour/station/communication/erreur/RefusBaie.java	ep07-baie-communication	00e8e5ae1b16	Ép. 8 : nouveau refus SondesInjoignablesException dans la hiérarchie scellée.
+ep08-boucliers-deflecteurs	main/java/fr/eletutour/station/voisinage/SondeVoisineController.java	ep07-baie-communication	1d1eb4f9f347	Ép. 8 : le simulateur de sondes subit la pluie de météorites (pannes simulées).
+ep08-boucliers-deflecteurs	main/resources/application.yml	ep07-baie-communication	531a59e3659d	Ép. 8 : port 8208.
+ep09-archives-cryogeniques	main/java/fr/eletutour/station/sas/controller/AmarrageController.java	ep08-boucliers-deflecteurs	c6e8ec703fe7	Ép. 9 : @ExecuteOn(BLOCKING), le registre écrit dans PostgreSQL.
+ep09-archives-cryogeniques	main/java/fr/eletutour/station/sas/service/RegistreAmarrage.java	ep08-boucliers-deflecteurs	34a6226e71fb	Ép. 9 : les amarrages sont consignés par l'archiviste de bord.
+ep09-archives-cryogeniques	main/resources/application.yml	ep08-boucliers-deflecteurs	8174a2c3c10b	Ép. 9 : port 8209, datasource PostgreSQL et Flyway.
+ep10-memoire-tampon	main/java/fr/eletutour/station/archives/ArchivisteDeBord.java	ep09-archives-cryogeniques	5042943ee560	Ép. 10 : @CacheInvalidate quand une entrée est archivée.
+ep10-memoire-tampon	main/java/fr/eletutour/station/archives/JournalController.java	ep09-archives-cryogeniques	492e1fe08869	Ép. 10 : la consultation passe par ConsultationJournal (@Cacheable).
+ep10-memoire-tampon	main/java/fr/eletutour/station/archives/JournalDeBordRepository.java	ep09-archives-cryogeniques	a371162c48e4	Ép. 10 : requête de la dernière entrée d'une catégorie, mise en cache.
+ep10-memoire-tampon	main/resources/application.yml	ep09-archives-cryogeniques	51735e1d157d	Ép. 10 : port 8210 et caches Caffeine.
+ep10-memoire-tampon	test/java/fr/eletutour/station/archives/ArchivesCryogeniquesTest.java	ep09-archives-cryogeniques	03c40b2205a0	Ép. 10 : les tests archivent par l'archiviste, pour invalider le cache.
+ep11-badge-equipage	main/java/fr/eletutour/station/Application.java	ep10-memoire-tampon	92b66bd91bdb	Ép. 11 : @SecurityScheme HTTP Basic pour le manuel de bord.
+ep11-badge-equipage	main/java/fr/eletutour/station/archives/JournalController.java	ep10-memoire-tampon	d742afc47a53	Ép. 11 : @Secured(EQUIPAGE) et réponses 401 documentées.
+ep11-badge-equipage	main/java/fr/eletutour/station/communication/BaieCommunicationController.java	ep10-memoire-tampon	6ad09826a789	Ép. 11 : @Secured(IS_ANONYMOUS), la baie reste ouverte.
+ep11-badge-equipage	main/java/fr/eletutour/station/sas/controller/AmarrageController.java	ep10-memoire-tampon	2cc8be9848c9	Ép. 11 : @Secured, l'amarrage réservé aux officiers de quai.
+ep11-badge-equipage	main/java/fr/eletutour/station/sas/controller/StationController.java	ep10-memoire-tampon	5ec95c36beff	Ép. 11 : @Secured(IS_ANONYMOUS), l'état de la station reste ouvert.
+ep11-badge-equipage	main/java/fr/eletutour/station/voisinage/SondeVoisineController.java	ep10-memoire-tampon	54887bcf8559	Ép. 11 : @Secured(IS_ANONYMOUS) pour le simulateur de sondes.
+ep11-badge-equipage	main/resources/application.yml	ep10-memoire-tampon	a7896a088826	Ép. 11 : port 8211, sécurité et règles des routes statiques.
+ep11-badge-equipage	test/java/fr/eletutour/station/archives/ArchivesCryogeniquesTest.java	ep10-memoire-tampon	7b77aff7108e	Ép. 11 : les requêtes présentent le badge de Vega.
+ep11-badge-equipage	test/java/fr/eletutour/station/manuel/ManuelDeBordTest.java	ep10-memoire-tampon	9dda378f41b0	Ép. 11 : badge de Vega et schéma de sécurité dans le manuel.
+ep11-badge-equipage	test/java/fr/eletutour/station/sas/controller/AmarrageControllerTest.java	ep10-memoire-tampon	1c0eed2ef009	Ép. 11 : les requêtes présentent le badge de Vega.
+ep11-badge-equipage	test/java/fr/eletutour/station/tampon/MemoireTamponTest.java	ep10-memoire-tampon	5c787b45c71e	Ép. 11 : les requêtes présentent le badge de Vega.
+ep12-controle-acces	main/java/fr/eletutour/station/Application.java	ep11-badge-equipage	ba9e6b63dc61	Ép. 12 : le schéma de sécurité passe de Basic à Bearer JWT.
+ep12-controle-acces	main/java/fr/eletutour/station/archives/JournalController.java	ep11-badge-equipage	9da821cb3154	Ép. 12 : 401 documenté comme jeton absent ou refusé.
+ep12-controle-acces	main/java/fr/eletutour/station/badge/BadgeController.java	ep11-badge-equipage	dd4e268fc934	Ép. 12 : 401 documenté comme jeton absent ou refusé.
+ep12-controle-acces	main/java/fr/eletutour/station/sas/controller/AmarrageController.java	ep11-badge-equipage	76680a5c654f	Ép. 12 : 401 documenté comme jeton absent ou refusé.
+ep12-controle-acces	main/resources/application.yml	ep11-badge-equipage	d943fc474fd9	Ép. 12 : port 8212, authentification bearer et JWT.
+ep12-controle-acces	test/java/fr/eletutour/station/archives/ArchivesCryogeniquesTest.java	ep11-badge-equipage	f38dabae2cab	Ép. 12 : les requêtes présentent un jeton obtenu sur /login.
+ep12-controle-acces	test/java/fr/eletutour/station/badge/BadgeEquipageTest.java	ep11-badge-equipage	96a70f73124f	Ép. 12 : le défi d'authentification devient Bearer.
+ep12-controle-acces	test/java/fr/eletutour/station/badge/Badges.java	ep11-badge-equipage	960b533ffe26	Ép. 12 : les badges de test obtiennent et gardent un jeton.
+ep12-controle-acces	test/java/fr/eletutour/station/manuel/ManuelDeBordTest.java	ep11-badge-equipage	e46bbc99e514	Ép. 12 : jeton de Vega et schéma bearer dans le manuel.
+ep12-controle-acces	test/java/fr/eletutour/station/sas/controller/AmarrageControllerTest.java	ep11-badge-equipage	4c417fd2ea76	Ép. 12 : les requêtes présentent un jeton obtenu sur /login.
+ep12-controle-acces	test/java/fr/eletutour/station/tampon/MemoireTamponTest.java	ep11-badge-equipage	8ebc3aaf3c19	Ép. 12 : les requêtes présentent un jeton obtenu sur /login.
+ep13-horloge-mission	main/java/fr/eletutour/station/acces/ArchivisteDesJetons.java	ep12-controle-acces	8bec65a9c157	Ép. 13 : purge planifiée des jetons de rafraîchissement.
+ep13-horloge-mission	main/java/fr/eletutour/station/acces/RegistreJetons.java	ep12-controle-acces	6f29f5582ddb	Ép. 13 : requête de purge des jetons révoqués ou expirés.
+ep13-horloge-mission	main/java/fr/eletutour/station/archives/CategorieJournal.java	ep12-controle-acces	2642813865b0	Ép. 13 : nouvelle catégorie MAINTENANCE pour les tâches planifiées.
+ep13-horloge-mission	main/java/fr/eletutour/station/sas/service/RegistreAmarrage.java	ep12-controle-acces	5bd177d9e8d6	Ép. 13 : rappel de fin d'escale planifié par TaskScheduler.
+ep13-horloge-mission	main/resources/application.yml	ep12-controle-acces	f19cf4162b66	Ép. 13 : port 8213, durée d'escale, durée des jetons de rafraîchissement et horloge de mission.
+ep13-horloge-mission	test/java/fr/eletutour/station/acces/ControleAccesTest.java	ep12-controle-acces	61a96c487cb7	Ép. 13 : test de la purge des jetons.
+ep13-horloge-mission	test/resources/application-test.yml	ep12-controle-acces	9f221abd0119	Ép. 13 : la ronde des sondes ne part pas seule en test.
+ep14-balises-telemetriques	main/java/fr/eletutour/station/horloge/RondeDesSondes.java	ep13-horloge-mission	e2ee2ed22b81	Ép. 14 : @NewSpan et @Timed sur la ronde.
+ep14-balises-telemetriques	main/java/fr/eletutour/station/sas/service/RegistreAmarrage.java	ep13-horloge-mission	48eaa94fbe93	Ép. 14 : compteurs Micrometer des amarrages acceptés et refusés.
+ep14-balises-telemetriques	main/resources/application.yml	ep13-horloge-mission	54f78a1658d5	Ép. 14 : port 8214, métriques et OpenTelemetry.
+ep14-balises-telemetriques	test/resources/application-test.yml	ep13-horloge-mission	9c279ccd251d	Ép. 14 : spans dans un exporteur en mémoire en test.
+ep15-blindage-titane	main/java/fr/eletutour/station/badge/LecteurDeBadge.java	ep14-balises-telemetriques	a05ae6ad0ea1	Ép. 15 : empreinte leurre calculée hors de l'application ; la calculer au démarrage coûtait 700 ms en natif.
+ep15-blindage-titane	main/resources/application.yml	ep14-balises-telemetriques	d2610b866a71	Ép. 15 : port 8215.
+expl01-orbis	main/resources/application.yml	ep09-archives-cryogeniques	b97a56d4ea5f	Port 8301 et GraphiQL.
+expl02-ferrum	main/resources/application.yml	ep09-archives-cryogeniques	e940e1755fc8	Port 8302.
+expl02-ferrum	test/resources/application-test.yml	ep09-archives-cryogeniques	58bfac18aa02	Le client de test ne suit pas les redirections 303.
+expl03-tempestas	main/resources/application.yml	ep04-sas-amarrage	bade9aa628fa	Port 8303.
+expl04-geode	main/resources/application.yml	ep04-sas-amarrage	83cc2a87ad1c	Port 8304 et image MongoDB de Test Resources.
+expl05-echo	main/resources/application.yml	ep09-archives-cryogeniques	cf9ccc5dbb7f	Port 8305.
+expl06-rubra	main/java/fr/eletutour/station/noyau/Application.java	ep01-noyau-central	8d7b511ada31	Le point d'entrée lance PicocliRunner.
+expl06-rubra	main/resources/logback.xml	ep01-noyau-central	45d1031da86e	Les journaux passent sur la sortie d'erreur, à partir de WARN.
+expl07-oracula	main/resources/application.yml	ep09-archives-cryogeniques	59b6bf6da56f	Port 8307, Ollama et mémoire de conversation désactivée.
