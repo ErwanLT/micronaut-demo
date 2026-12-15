@@ -1,5 +1,7 @@
 # Épisode 12 : le Contrôle d'Accès 🎫
 
+![Couverture — Épisode 12 : le Contrôle d'Accès](cover.jpg)
+
 > *« Recalculer l'empreinte du mot de passe à chaque passage de porte coûtait 80 ms. Désormais, on présente son
 > badge une fois au poste de contrôle, et on reçoit un laissez-passer signé, valable quinze minutes. »*
 
