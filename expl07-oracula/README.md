@@ -1,5 +1,7 @@
 # Exploration 7 : Oracula, la planète des ruines 🏛️
 
+![Couverture — Exploration 7 : Oracula, la planète des ruines](cover.jpg)
+
 > *« Sur Oracula, l'équipage interroge un oracle. Il ne sait rien par lui-même : il lit le journal de bord, quand il
 > pense à le lire. »*
 

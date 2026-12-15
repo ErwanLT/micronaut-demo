@@ -1,5 +1,7 @@
 # Exploration 3 : Tempestas, la planète des orages ⛈️
 
+![Couverture — Exploration 3 : Tempestas, la planète des orages](cover.jpg)
+
 > *« Sur Tempestas, la liaison coupe toutes les dix minutes. La vigie ne doit perdre aucun bulletin, et les
 > pilotes doivent pouvoir se parler entre deux éclairs. »*
 

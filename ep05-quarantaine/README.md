@@ -1,5 +1,7 @@
 # Épisode 5 : la Quarantaine 🧪
 
+![Couverture — Épisode 5 : la Quarantaine](cover.jpg)
+
 > *« Le sas est ouvert. Encore faut-il contrôler ce qui entre : un vaisseau mal immatriculé ou mal désinfecté
 > reste dehors, et on lui dit pourquoi. »*
 

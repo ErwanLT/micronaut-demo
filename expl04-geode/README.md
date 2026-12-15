@@ -1,5 +1,7 @@
 # Exploration 4 : Géode, la planète aux échantillons 🪨
 
+![Couverture — Exploration 4 : Géode, la planète aux échantillons](cover.jpg)
+
 > *« Une roche a une densité, une glace une salinité, un gaz une pression. Le carnet de Géode range tout dans la
 > même collection, et chaque échantillon garde ses propres mesures. »*
 

@@ -1,5 +1,7 @@
 # Épisode 11 : le Badge d'Équipage 🪪
 
+![Couverture — Épisode 11 : le Badge d'Équipage](cover.jpg)
+
 > *« Jusqu'ici, n'importe qui pouvait amarrer un vaisseau ou écrire dans le journal de bord. Désormais, on présente
 > son badge au sas : un identifiant, un mot de passe, et des rôles. »*
 

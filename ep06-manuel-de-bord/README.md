@@ -1,5 +1,7 @@
 # Épisode 6 : le Manuel de Bord 📘
 
+![Couverture — Épisode 6 : le Manuel de Bord](cover.jpg)
+
 > *« Un sas qui refuse des demandes doit expliquer comment les écrire. Le manuel se rédige en même temps que la
 > station, pas après coup. »*
 

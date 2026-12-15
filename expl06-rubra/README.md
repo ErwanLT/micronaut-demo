@@ -1,5 +1,7 @@
 # Exploration 6 : Rubra, la planète rouge 🔴
 
+![Couverture — Exploration 6 : Rubra, la planète rouge](cover.jpg)
+
 > *« Sur Rubra, pas de tour de contrôle ni d'antenne HTTP. Un terminal, un rover, et des ordres tapés au clavier. »*
 
 Sixième exploration de la Station AOT-1. Elle part du noyau central (**ép. 1**), sans serveur HTTP, et en fait une

@@ -1,5 +1,7 @@
 # Épisode 7 : la Baie de Communication 📡
 
+![Couverture — Épisode 7 : la Baie de Communication](cover.jpg)
+
 > *« Jusqu'ici, la station répondait. Désormais, elle appelle : les sondes voisines ont des relevés à transmettre,
 > et la baie de communication les interroge. »*
 
