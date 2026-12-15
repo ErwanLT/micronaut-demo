@@ -1,0 +1,21 @@
+micronaut:
+  application:
+    name: station-aot1
+  server:
+    port: 8205
+
+station:
+  nom: AOT-1
+  secteur: Orbite basse terrestre
+  niveau-alerte: VERT
+  sondes-au-decollage: 2
+  sas:
+    quais: 2
+  quarantaine:
+    validite-jours: 30
+  reacteur:
+    nom: Réacteur à fusion
+    puissance-kw: 5000
+  panneaux:
+    nom: Panneaux solaires
+    puissance-kw: 300

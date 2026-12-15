@@ -22,7 +22,7 @@ station orbitale, module par module.
 |---|---|---|
 | JDK | 25 | Tous les modules |
 | Maven | — | Inutile : le wrapper `./mvnw` est fourni |
-| Docker | — | Test Resources (PostgreSQL ép. 9, MongoDB expl. 4, Kafka expl. 5), stack d'observabilité (ép. 14), Ollama (expl. 7) |
+| Docker | — | Test Resources (PostgreSQL ép. 9 et 10, MongoDB expl. 4, Kafka expl. 5), stack d'observabilité (ép. 14), Ollama (expl. 7) |
 | GraalVM | 25 | Compilation native (ép. 15) |
 
 ### Organisation du projet
@@ -117,13 +117,13 @@ une technologie à part, sans l'embarquer définitivement à bord.
 | [Ép. 1](ep01-noyau-central) | Le Noyau Central | Assemblage en cale sèche : poser le noyau de la Station AOT-1 | Injection de dépendances à la compilation : `@Singleton`, `@Prototype`, qualifieurs, `@Factory`, cycle de vie, événements. Les classes `$Definition` générées sans réflexion. |
 | [Ép. 2](ep02-tableau-de-bord) | Le Tableau de Bord | Régler les instruments avant le décollage | Configuration : `application.yml`, `@ConfigurationProperties`, `@Value`, environnements et beans conditionnels (`@Requires`). |
 | [Ép. 3](ep03-circuits-derivation) | Les Circuits de Dérivation | Dériver le courant : intercepter sans proxy | AOP à la compilation : annotations `@Around` et `MethodInterceptor` maison. La mécanique qu'utiliseront `@Retryable`, `@Cacheable` ou `@Secured`. |
-| Ép. 4 | Le Sas d'Amarrage | Ouvrir le sas : communiquer avec l'extérieur sans perdre d'oxygène | Contrôleurs REST (`@Controller`) et Micronaut Serde : JSON sans réflexion, alternative à Jackson Databind. |
-| Ép. 5 | La Quarantaine | Contrôle sanitaire au sas : refuser ce qui ne doit pas entrer | Validation générée à la compilation (`@Valid`, contraintes Jakarta, contrainte maison) et gestion d'erreurs centralisée (`ExceptionHandler`, `problem+json`). |
-| Ép. 6 | Le Manuel de Bord | Rédiger le manuel sans quitter le poste | OpenAPI générée à la compilation et Swagger UI, réponses d'erreur documentées. |
-| Ép. 7 | La Baie de Communication | Relais longue portée : interroger les sondes voisines | Client HTTP déclaratif (`@Client`) : interfaces typées dont l'implémentation est générée à la compilation. |
-| Ép. 8 | Les Boucliers Déflecteurs | Pluie de météorites : encaisser les pannes en orbite | Résilience (`@Retryable`, `@CircuitBreaker`, `@Fallback`) appliquée au client de l'épisode 7. |
-| Ép. 9 | Les Archives Cryogéniques | La salle des registres : stocker le journal de bord | Micronaut Data JDBC, migrations Flyway et Test Resources. Requêtes SQL générées à la compilation depuis les interfaces de repository. |
-| Ép. 10 | La Mémoire Tampon | Garder les relevés à portée de main | Cache avec Micronaut Cache (Caffeine) : `@Cacheable`, `@CacheInvalidate`, `@CachePut`. |
+| [Ép. 4](ep04-sas-amarrage) | Le Sas d'Amarrage | Ouvrir le sas : communiquer avec l'extérieur sans perdre d'oxygène | Contrôleurs REST (`@Controller`) et Micronaut Serde : JSON sans réflexion, alternative à Jackson Databind. |
+| [Ép. 5](ep05-quarantaine) | La Quarantaine | Contrôle sanitaire au sas : refuser ce qui ne doit pas entrer | Validation générée à la compilation (`@Valid`, contraintes Jakarta, contrainte maison) et gestion d'erreurs centralisée (`ExceptionHandler`, `problem+json`). |
+| [Ép. 6](ep06-manuel-de-bord) | Le Manuel de Bord | Rédiger le manuel sans quitter le poste | OpenAPI générée à la compilation et Swagger UI, réponses d'erreur documentées. |
+| [Ép. 7](ep07-baie-communication) | La Baie de Communication | Relais longue portée : interroger les sondes voisines | Client HTTP déclaratif (`@Client`) : interfaces typées dont l'implémentation est générée à la compilation. |
+| [Ép. 8](ep08-boucliers-deflecteurs) | Les Boucliers Déflecteurs | Pluie de météorites : encaisser les pannes en orbite | Résilience (`@Retryable`, `@CircuitBreaker`, `@Fallback`) appliquée au client de l'épisode 7. |
+| [Ép. 9](ep09-archives-cryogeniques) | Les Archives Cryogéniques | La salle des registres : stocker le journal de bord | Micronaut Data JDBC, migrations Flyway et Test Resources. Requêtes SQL générées à la compilation depuis les interfaces de repository. |
+| [Ép. 10](ep10-memoire-tampon) | La Mémoire Tampon | Garder les relevés à portée de main | Cache avec Micronaut Cache (Caffeine) : `@Cacheable`, `@CacheInvalidate`, `@CachePut`. |
 | Ép. 11 | Le Badge d'Équipage | Présenter son badge au sas | Micronaut Security en Basic Auth : `@Secured`, règles d'accès par rôle, `AuthenticationProvider` avec des membres d'équipage en mémoire, puis en base. |
 | Ép. 12 | Le Contrôle d'Accès | Filtrer les équipages au sas de sécurité | Micronaut Security JWT : endpoint de login, jetons signés, rôles dans les claims, jeton de rafraîchissement. |
 | Ép. 13 | L'Horloge de Mission | Les rondes de l'équipage | Tâches planifiées : `@Scheduled` (`fixedRate`, `cron`), `TaskScheduler`, tâches non bloquantes. |

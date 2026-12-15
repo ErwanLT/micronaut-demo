@@ -1,0 +1,43 @@
+micronaut:
+  application:
+    name: station-aot1
+  server:
+    port: 8208
+  http:
+    services:
+      # La baie appelle les sondes voisines à cette adresse. Ici, le simulateur embarqué de la station elle-même.
+      sondes-voisines:
+        url: http://localhost:8208
+        read-timeout: 2s
+  router:
+    static-resources:
+      # La spécification écrite à la compilation, servie telle quelle.
+      swagger:
+        paths: classpath:META-INF/swagger
+        mapping: /swagger/**
+      # La page Swagger UI, générée à côté.
+      swagger-ui:
+        paths: classpath:META-INF/swagger/views/swagger-ui
+        mapping: /swagger-ui/**
+
+station:
+  nom: AOT-1
+  secteur: Orbite basse terrestre
+  niveau-alerte: VERT
+  sondes-au-decollage: 2
+  sas:
+    quais: 2
+  quarantaine:
+    validite-jours: 30
+  reacteur:
+    nom: Réacteur à fusion
+    puissance-kw: 5000
+  panneaux:
+    nom: Panneaux solaires
+    puissance-kw: 300
+  baie:
+    sondes-suivies: [ALPHA, BETA, GAMMA]
+
+# Le simulateur de sondes voisines (paquet voisinage).
+voisinage:
+  sondes-en-orbite: [ALPHA, BETA, GAMMA, DELTA]

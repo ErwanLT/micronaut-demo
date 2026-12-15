@@ -72,7 +72,7 @@ public @interface Derivation {
 }
 ```
 
-### L'intercepteur (tous les cas, comme Spring)
+### L'intercepteur (tous les cas de Spring AOP)
 
 Micronaut n'a pas d'annotations séparées `@Before` / `@After` / `@AfterReturning` / `@AfterThrowing` :
 tout se fait dans **un seul `@Around`**, autour de `context.proceed()`.
@@ -102,7 +102,7 @@ public class JournalDeBordDerivation implements MethodInterceptor<Object, Object
 }
 ```
 
-| Équivalent Spring | Où le placer ici |
+| Équivalent Spring AOP | Où le placer ici |
 |---|---|
 | `@Before` | avant `context.proceed()` |
 | `@AfterReturning` | après `proceed()`, avec la valeur de retour |
@@ -136,8 +136,10 @@ Aucun changement côté appelant : `SequenceAllumage` injecte toujours une `Sour
 
 ## Sous le capot : pas de proxy dynamique
 
-Là où beaucoup de frameworks créent un proxy JDK ou CGLIB **au runtime**, Micronaut génère une sous-classe à la
-**compilation**. Après compilation :
+Spring AOP, le mécanisme par défaut derrière les `@Aspect`, `@Transactional` ou `@Cacheable` de Spring, crée un
+proxy JDK ou CGLIB **au démarrage du contexte** : un objet distinct qui délègue au bean d'origine. (Spring sait aussi
+tisser les aspects avec AspectJ, sans proxy, mais ce n'est pas le mode par défaut.) Micronaut génère à la place une
+sous-classe à la **compilation**. Après compilation :
 
 ```bash
 ls ep03-circuits-derivation/target/classes/fr/eletutour/station/noyau/energie/
@@ -154,7 +156,7 @@ passe lui aussi par la dérivation.
 
 ### Les appels internes sont interceptés
 
-C'est la différence la plus visible avec un proxy Spring. Un proxy est un objet séparé qui enveloppe la
+C'est la différence la plus visible avec Spring AOP en mode proxy, son mode par défaut. Un proxy est un objet séparé qui enveloppe la
 cible : quand la cible appelle une de ses propres méthodes (`this.ping()`), l'appel ne passe pas par le
 proxy et l'aspect est ignoré. Ici, il n'y a qu'un objet, l'instance de la sous-classe générée. Elle redéfinit
 `ping()`, donc l'appel interne passe par la redéfinition et par la dérivation.
@@ -181,8 +183,10 @@ sa sous-classe `$Intercepted` comme les autres.
 
 ### Ce que ça change
 
-Le mécanisme est visible dans le bytecode, compatible avec la compilation native GraalVM,
-et ne repose sur aucune réflexion au démarrage. Le test `DerivationTest` le vérifie en s'assurant que le bean
+Le mécanisme est visible dans le bytecode et ne repose sur aucune réflexion au démarrage. Pour la compilation
+native GraalVM, l'interception n'a donc besoin d'aucune configuration réflexive ni de déclaration de proxy. Ça ne
+garantit pas que toute l'application compile en natif : une bibliothèque qui fait sa propre réflexion demandera
+toujours sa configuration (ce sera le sujet de l'épisode 15). Le test `DerivationTest` le vérifie en s'assurant que le bean
 injecté est bien une classe `...$Intercepted`.
 
 ## Architecture du module

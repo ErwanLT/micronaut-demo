@@ -28,6 +28,13 @@
         <module>ep01-noyau-central</module>
         <module>ep02-tableau-de-bord</module>
         <module>ep03-circuits-derivation</module>
+        <module>ep04-sas-amarrage</module>
+        <module>ep05-quarantaine</module>
+        <module>ep06-manuel-de-bord</module>
+        <module>ep07-baie-communication</module>
+        <module>ep08-boucliers-deflecteurs</module>
+        <module>ep09-archives-cryogeniques</module>
+        <module>ep10-memoire-tampon</module>
     </modules>
 
     <properties>
@@ -64,9 +71,19 @@
                                             <exclude>META-INF/versions/*/module-info.class</exclude>
                                             <!-- Métadonnées d'autocomplétion pour l'IDE, produites par chaque @ConfigurationProperties. -->
                                             <exclude>META-INF/spring-configuration-metadata.json</exclude>
+                                            <!-- Documentation des propriétés de configuration, une par module Micronaut. -->
+                                            <exclude>META-INF/config-properties.adoc</exclude>
+                                            <!-- Manifestes OSGi par version de Java (PostgreSQL, Reactor) : inutiles dans un jar exécutable. -->
+                                            <exclude>META-INF/versions/*/OSGI-INF/MANIFEST.MF</exclude>
                                         </excludes>
                                     </filter>
                                 </filters>
+                                <transformers combine.children="append">
+                                    <!-- Chaque jar Netty décrit sa version : on concatène au lieu d'en garder un seul. -->
+                                    <transformer implementation="org.apache.maven.plugins.shade.resource.AppendingTransformer">
+                                        <resource>META-INF/io.netty.versions.properties</resource>
+                                    </transformer>
+                                </transformers>
                             </configuration>
                         </execution>
                     </executions>
