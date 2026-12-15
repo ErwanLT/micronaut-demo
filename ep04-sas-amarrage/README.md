@@ -1,5 +1,7 @@
 # Épisode 4 : le Sas d'Amarrage 🚪
 
+![Couverture — Épisode 4 : le Sas d'Amarrage](cover.jpg)
+
 > *« Une station isolée ne sert à rien. Il faut un sas : on laisse entrer les demandes, on renvoie des données,
 > sans jamais ouvrir la coque. »*
 
