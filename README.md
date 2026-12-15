@@ -1,3 +1,4 @@
+[![build](https://github.com/ErwanLT/micronaut-demo/actions/workflows/build.yml/badge.svg)](https://github.com/ErwanLT/micronaut-demo/actions/workflows/build.yml)
 [![Java](https://img.shields.io/badge/Java-25-blue.svg?logo=java)](https://www.java.com)
 [![Micronaut](https://img.shields.io/badge/Micronaut-5.2-blue.svg)](https://micronaut.io)
 
