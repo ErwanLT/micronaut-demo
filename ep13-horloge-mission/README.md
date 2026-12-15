@@ -164,3 +164,8 @@ ep13-horloge-mission/src
     ├── resources/application-test.yml      (ronde à 1h en test)
     └── java/fr/eletutour/station/horloge/HorlogeMissionTest
 ```
+
+## Et après ?
+
+Pour savoir si la ronde se passe bien, il faut lire les logs. L'épisode 14 installe les balises télémétriques :
+métriques Micrometer, health checks, traces OpenTelemetry, et une stack Prometheus, Jaeger et Grafana.

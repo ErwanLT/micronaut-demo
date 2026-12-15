@@ -196,3 +196,9 @@ ep10-memoire-tampon/
     └── test/java/fr/eletutour/station
         └── tampon/MemoireTamponTest
 ```
+
+## Et après ?
+
+Le journal est rapide, mais n'importe qui peut encore y écrire, et n'importe qui peut amarrer un vaisseau. L'épisode
+11 installe un lecteur de badge : Micronaut Security, authentification Basic, règles `@Secured` par rôle, équipage
+en base avec des mots de passe en empreinte.

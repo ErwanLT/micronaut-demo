@@ -252,3 +252,8 @@ ep11-badge-equipage/
         ├── BadgeEquipageTest
         └── EmpreintesTest
 ```
+
+## Et après ?
+
+Basic recalcule l'empreinte du mot de passe à chaque requête : 83 ms par porte franchie. L'épisode 12 échange le mot
+de passe contre un jeton JWT signé sur `/login`, avec des jetons de rafraîchissement révocables.

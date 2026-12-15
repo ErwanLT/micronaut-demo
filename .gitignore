@@ -24,18 +24,5 @@ hs_err_pid*
 replay_pid*
 
 /.idea
-/ep01-noyau-central/target/
-/ep02-tableau-de-bord/target/
-/ep03-circuits-derivation/target/
-/ep04-sas-amarrage/target/
-/ep05-quarantaine/target/
-/ep06-manuel-de-bord/target/
-/ep07-baie-communication/target/
-/ep08-boucliers-deflecteurs/target/
-/ep09-archives-cryogeniques/target/
-/ep10-memoire-tampon/target/
-/ep11-badge-equipage/target/
-/ep12-controle-acces/target/
-/ep13-horloge-mission/target/
-/ep14-balises-telemetriques/target/
-/ep15-blindage-titane/target/
+# Sorties de build Maven, pour chaque module (épisodes et explorations)
+**/target/

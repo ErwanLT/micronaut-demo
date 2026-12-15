@@ -140,3 +140,13 @@ ep15-blindage-titane/
         ├── application.yml                 (port 8215)
         └── META-INF/native-image/fr.eletutour/ep15-blindage-titane/native-image.properties
 ```
+
+## Et après ?
+
+La ligne principale de la station s'arrête ici. Deux suites partent de ce module et des précédents :
+
+- **Les explorations** (voir le [README racine](../README.md#les-explorations)) : chaque mission part d'un épisode
+  du tronc et essaie une technologie qui ne reste pas à bord. GraphQL et Micronaut Views depuis l'ép. 9, WebSocket et
+  MongoDB depuis l'ép. 4, Kafka et LangChain4j depuis l'ép. 9, Picocli depuis l'ép. 1.
+- **Le benchmark Spring Boot, Quarkus et Micronaut (partie 2)** : les mesures de cet épisode servent de base, avec le
+  même protocole (machine décrite, médiane de 5 démarrages, plages publiées, pertes chiffrées comme les gains).

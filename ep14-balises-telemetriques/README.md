@@ -217,3 +217,8 @@ ep14-balises-telemetriques/
         ├── SpansEnMemoire                  (SpanProcessor de test)
         ├── TelemetrieTest, TracesTest, BoucliersSanteTest
 ```
+
+## Et après ?
+
+La station est complète. L'épisode 15 la compile en un seul binaire avec GraalVM Native Image, ajoute Micronaut AOT,
+et mesure ce que le natif apporte vraiment : démarrage, mémoire, et ce qu'il coûte en calcul.

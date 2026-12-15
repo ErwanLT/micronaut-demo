@@ -189,3 +189,9 @@ ep12-controle-acces/
     │       └── db/migration/V3__jetons_rafraichissement.sql
     └── test/java/fr/eletutour/station/acces/ControleAccesTest
 ```
+
+## Et après ?
+
+La table des jetons de rafraîchissement grandit d'une ligne à chaque connexion, et personne ne la vide. L'épisode 13
+donne une horloge à la station : `@Scheduled` en `fixedDelay` et en `cron`, et `TaskScheduler` pour une tâche
+programmée à la demande.

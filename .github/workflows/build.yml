@@ -1,0 +1,32 @@
+# Construit et teste tous les modules en mode JVM (voir « Ce que la CI couvre » dans le README).
+# Docker est disponible sur les runners Ubuntu : Test Resources y démarre PostgreSQL pour les épisodes 9 et suivants.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+
+      - name: Construire et tester (JVM)
+        run: ./mvnw -B -ntp clean verify
+
+      - name: Rapports de tests en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapports-surefire
+          path: '**/target/surefire-reports/'
+          retention-days: 7

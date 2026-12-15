@@ -41,9 +41,9 @@ micronaut-demo/
 ├── ep02-tableau-de-bord/
 ├── …
 ├── ep15-blindage-titane/
-├── expl01-orbis/
+├── expl01-orbis/        (à venir)
 ├── …
-└── expl07-oracula/
+└── expl07-oracula/      (à venir)
 ```
 
 ### Construire et tester l'ensemble
@@ -64,11 +64,11 @@ Depuis la racine :
 
 Chaque module qui expose une API déclare son propre port (`micronaut.server.port`) : on peut en lancer plusieurs en
 même temps. Les épisodes de la station utilisent `82NN`, les explorations `83NN`. Les modules sans serveur HTTP n'en
-ont pas.
+ont pas. Les explorations ne sont pas encore dans le dépôt : leurs ports sont réservés.
 
 | Port | Module |
 |---|---|
-| — | `ep01-noyau-central`, `ep02-tableau-de-bord`, `ep03-circuits-derivation`, `expl06-rubra` (pas de serveur HTTP) |
+| — | `ep01-noyau-central`, `ep02-tableau-de-bord`, `ep03-circuits-derivation`, `expl06-rubra` (pas de serveur HTTP ; exploration à venir) |
 | `8204` | `ep04-sas-amarrage` |
 | `8205` | `ep05-quarantaine` |
 | `8206` | `ep06-manuel-de-bord` |
@@ -81,16 +81,17 @@ ont pas.
 | `8213` | `ep13-horloge-mission` |
 | `8214` | `ep14-balises-telemetriques` |
 | `8215` | `ep15-blindage-titane` |
-| `8301` | `expl01-orbis` |
-| `8302` | `expl02-ferrum` |
-| `8303` | `expl03-tempestas` |
-| `8304` | `expl04-geode` |
-| `8305` | `expl05-echo` |
-| `8307` | `expl07-oracula` |
+| `8301` | `expl01-orbis` (à venir) |
+| `8302` | `expl02-ferrum` (à venir) |
+| `8303` | `expl03-tempestas` (à venir) |
+| `8304` | `expl04-geode` (à venir) |
+| `8305` | `expl05-echo` (à venir) |
+| `8307` | `expl07-oracula` (à venir) |
 
 ### Ce que la CI couvre, et ce qu'elle ne couvre pas
 
-La CI construit et teste chaque module en **mode JVM**. La compilation native GraalVM n'y est pas exécutée (temps de
+La CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) construit et teste chaque module en **mode JVM**,
+à chaque push sur `main` et à chaque pull request. La compilation native GraalVM n'y est pas exécutée (temps de
 build) : elle se lance en local. Comme tout le propos de la série est de se passer de la réflexion, chaque module
 doit pouvoir compiler en natif au fil des épisodes, pas seulement à l'épisode 15 :
 
@@ -131,6 +132,8 @@ une technologie à part, sans l'embarquer définitivement à bord.
 | [Ép. 15](ep15-blindage-titane) | Le Blindage Titane (final) | Compactage moléculaire : figer la Station AOT-1 en binaire natif | GraalVM Native Image et module `micronaut-aot` : compiler la station complète en natif et mesurer les gains, en préparation du benchmark Spring Boot vs Quarkus vs Micronaut (partie 2). |
 
 ## Les explorations
+
+*Modules et articles à venir : aucune exploration n'est encore dans le dépôt.*
 
 La station envoie une mission sur une planète. Chaque exploration part d'un épisode de la station et n'y revient pas.
 
