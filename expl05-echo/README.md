@@ -1,5 +1,7 @@
 # Exploration 5 : Écho, la lune relais 📡
 
+![Couverture — Exploration 5 : Écho, la lune relais](cover.jpg)
+
 > *« La station ne peut pas attendre qu'Écho réponde. Elle confie sa transmission au relais et reprend son travail.
 > Écho archivera, même deux fois le même message, même un message brouillé. »*
 
