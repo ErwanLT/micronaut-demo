@@ -10,9 +10,11 @@ station orbitale, module par module.
 ## Sommaire
 
 - [Démarrer ici](#démarrer-ici)
+- [Par cas d'usage](#par-cas-dusage)
 - [Le fil rouge : la Station AOT-1](#le-fil-rouge--la-station-aot-1)
 - [La station](#la-station)
 - [Les explorations](#les-explorations)
+- [Contribuer](#contribuer)
 - [Pistes envisagées](#pistes-envisagées)
 
 ## Démarrer ici
@@ -121,6 +123,39 @@ scripts/derive.sh --accepter
 
 Il reste alors à relire la liste et à écrire la raison des nouveaux écarts.
 
+## Par cas d'usage
+
+Vous cherchez un sujet précis ? Ce tableau pointe vers le module le plus pertinent (le dernier de la station inclut
+tout le tronc jusqu'à lui).
+
+| Je veux… | Module | Concept clé |
+|---|---|---|
+| Comprendre l'injection de dépendances à la compilation | [`ep01-noyau-central`](ep01-noyau-central) | `@Singleton`, `@Factory`, qualifieurs, cycle de vie, `$Definition` générées |
+| Configurer une appli (YAML, propriétés typées, profils) | [`ep02-tableau-de-bord`](ep02-tableau-de-bord) | `@ConfigurationProperties`, `@Value`, `@Requires` |
+| Écrire un intercepteur / de l'AOP sans proxy | [`ep03-circuits-derivation`](ep03-circuits-derivation) | `@Around`, `MethodInterceptor` |
+| Exposer une API REST JSON | [`ep04-sas-amarrage`](ep04-sas-amarrage) | `@Controller`, Micronaut Serde |
+| Valider les entrées et renvoyer des erreurs propres | [`ep05-quarantaine`](ep05-quarantaine) | Bean Validation compilée, `ExceptionHandler`, `problem+json` |
+| Générer une doc OpenAPI / Swagger UI | [`ep06-manuel-de-bord`](ep06-manuel-de-bord) | OpenAPI à la compilation, Swagger UI |
+| Appeler une autre API avec un client typé | [`ep07-baie-communication`](ep07-baie-communication) | `@Client` déclaratif |
+| Rendre un appel résilient (retries, circuit breaker, fallback) | [`ep08-boucliers-deflecteurs`](ep08-boucliers-deflecteurs) | `@Retryable`, `@CircuitBreaker`, `@Fallback` |
+| Persister en SQL (JDBC) avec migrations et base de test automatique | [`ep09-archives-cryogeniques`](ep09-archives-cryogeniques) | Micronaut Data JDBC, Flyway, Test Resources (PostgreSQL) |
+| Mettre en cache | [`ep10-memoire-tampon`](ep10-memoire-tampon) | `@Cacheable`, Caffeine |
+| Sécuriser une API en Basic Auth | [`ep11-badge-equipage`](ep11-badge-equipage) | Micronaut Security, rôles |
+| Sécuriser une API en JWT (login + refresh token) | [`ep12-controle-acces`](ep12-controle-acces) | Micronaut Security JWT |
+| Planifier des tâches | [`ep13-horloge-mission`](ep13-horloge-mission) | `@Scheduled`, `TaskScheduler` |
+| Exposer health/metrics/traces | [`ep14-balises-telemetriques`](ep14-balises-telemetriques) | Micrometer, Prometheus, OpenTelemetry, health checks |
+| Compiler en natif GraalVM et activer AOT | [`ep15-blindage-titane`](ep15-blindage-titane) | GraalVM Native Image, `micronaut-aot` |
+| Faire du GraphQL | [`expl01-orbis`](expl01-orbis) | `micronaut-graphql`, DataLoaders |
+| Faire du rendu serveur (templates) | [`expl02-ferrum`](expl02-ferrum) | Micronaut Views (JStachio) |
+| Faire du temps réel (WebSocket / SSE) | [`expl03-tempestas`](expl03-tempestas) | `@ServerWebSocket`, SSE |
+| Utiliser MongoDB (documents) | [`expl04-geode`](expl04-geode) | Micronaut Data MongoDB, Test Resources |
+| Publier/consommer des messages Kafka | [`expl05-echo`](expl05-echo) | `@KafkaClient`, `@KafkaListener` |
+| Écrire une CLI | [`expl06-rubra`](expl06-rubra) | Micronaut Picocli |
+| Brancher un LLM local avec des outils | [`expl07-oracula`](expl07-oracula) | LangChain4j, Ollama, `@AiService` / `@Tool` |
+
+> Les explorations partent d'un épisode du tronc (voir [Les explorations](#les-explorations)) et ne remplacent pas la
+> station : elles montrent une techno en isolation.
+
 ## Le fil rouge : la Station AOT-1
 
 La Station AOT-1 est une station orbitale qu'on assemble module par module. Chaque épisode ajoute une section de la
@@ -168,6 +203,11 @@ La station envoie une mission sur une planète. Chaque exploration part d'un ép
 | [Expl. 5](expl05-echo) | Ép. 9 | Écho, la lune relais | Transmettre sans attendre de réponse | Messaging avec Micronaut Kafka : `@KafkaClient`, `@KafkaListener`, reprise sur erreur et Test Resources. |
 | [Expl. 6](expl06-rubra) | Ép. 1 | Rubra, la planète rouge | Piloter le rover au clavier | Application en ligne de commande avec Micronaut Picocli. |
 | [Expl. 7](expl07-oracula) | Ép. 9 | Oracula, la planète des ruines | Consulter l'oracle des ruines | Micronaut LangChain4j : service IA déclaratif, outils branchés sur les archives, LLM local avec Ollama. |
+
+## Contribuer
+
+Les contributions sont les bienvenues (correction, amélioration d'un module, nouvelle exploration). Avant d'ouvrir une
+PR, lisez [CONTRIBUTING.md](CONTRIBUTING.md) — en particulier la règle de **dérive du code hérité** entre modules.
 
 ## Pistes envisagées
 

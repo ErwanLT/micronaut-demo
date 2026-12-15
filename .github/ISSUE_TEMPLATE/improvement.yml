@@ -1,0 +1,36 @@
+name: "Amélioration / nouveau module"
+description: "Proposer une amélioration ou un nouveau sujet (épisode/exploration)"
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Amélioration d'un module existant
+        - Nouvel épisode (tronc)
+        - Nouvelle exploration
+        - Documentation
+        - Autre
+    validations:
+      required: true
+
+  - type: input
+    id: module
+    attributes:
+      label: Module concerné (si existant)
+      placeholder: "epNN-... / explNN-..."
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition
+      description: "Quel concept Micronaut illustrer / quel problème résoudre ? Pourquoi c'est utile à la série ?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes d'implémentation (optionnel)
+      description: "Module source, dépendances Micronaut envisagées, points d'attention (natifs, dérive, etc.)."

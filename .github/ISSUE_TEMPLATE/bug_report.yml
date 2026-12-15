@@ -1,0 +1,50 @@
+name: "Bug / problème"
+description: "Signaler un comportement incorrect dans un module"
+labels: ["bug"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module concerné
+      description: "Ex. ep09-archives-cryogeniques, expl05-echo"
+      placeholder: "epNN-... / explNN-..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: observed
+    attributes:
+      label: Comportement observé
+      description: "Que se passe-t-il ? Incluez le message d'erreur / la stack trace si pertinent."
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Comportement attendu
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Étapes pour reproduire
+      description: "Commande exécutée, requête, configuration..."
+      placeholder: |
+        1. ./mvnw -pl ep09-archives-cryogeniques mn:run
+        2. curl ...
+        3. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: env
+    attributes:
+      label: Environnement
+      placeholder: |
+        OS:
+        Java: (java -version)
+        Docker: (si applicable)
+    validations:
+      required: false
