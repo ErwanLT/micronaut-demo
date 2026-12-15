@@ -1,5 +1,7 @@
 # Exploration 1 : Orbis, la planète-bibliothèque 📚
 
+![Couverture — Exploration 1 : Orbis, la planète-bibliothèque](cover.jpg)
+
 > *« Orbis ne répond pas aux questions qu'on ne lui pose pas. Ses archivistes livrent exactement ce qu'on leur
 > demande : le titre, ou le titre et la civilisation qui l'a écrit, jamais plus. »*
 
