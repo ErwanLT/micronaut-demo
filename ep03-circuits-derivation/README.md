@@ -1,5 +1,7 @@
 # Épisode 3 : les Circuits de Dérivation 🔀
 
+![Couverture — Épisode 3 : les Circuits de Dérivation](cover.jpg)
+
 > *« Sur une vraie station, on ne coupe pas un câble pour mesurer le courant : on pose une dérivation.
 > Le signal passe, et au passage on le lit, on le chronomètre, on le protège. »*
 
