@@ -1,0 +1,16 @@
+<configuration>
+    <!--
+        Rubra est une ligne de commande : la sortie standard appartient aux commandes. Les journaux du noyau
+        passent sur la sortie d'erreur, et seulement à partir de WARN.
+    -->
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} %-5level %logger{20} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="warn">
+        <appender-ref ref="STDERR"/>
+    </root>
+</configuration>

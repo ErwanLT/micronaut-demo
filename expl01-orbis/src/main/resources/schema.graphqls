@@ -1,0 +1,26 @@
+# Le catalogue de la bibliothèque d'Orbis.
+type Query {
+    "Les archives, toutes ou celles d'une ère."
+    archives(ere: Int): [Archive!]!
+    "Les civilisations dont Orbis garde la trace."
+    civilisations: [Civilisation!]!
+}
+
+type Mutation {
+    "Dépose une nouvelle archive au nom d'une civilisation connue."
+    deposerArchive(titre: String!, ere: Int!, civilisationId: ID!): Archive
+}
+
+type Archive {
+    id: ID!
+    titre: String!
+    ere: Int!
+    civilisation: Civilisation!
+}
+
+type Civilisation {
+    id: ID!
+    nom: String!
+    galaxie: String!
+    archives: [Archive!]!
+}

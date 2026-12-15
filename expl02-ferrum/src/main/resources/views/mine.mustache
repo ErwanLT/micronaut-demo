@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ferrum, poste d'extraction</title>
+    <style>
+        body { font-family: monospace; background: #1b1b1b; color: #e8c07d; margin: 2rem; }
+        table { border-collapse: collapse; margin-bottom: 2rem; }
+        th, td { border: 1px solid #5a4a2a; padding: .4rem .8rem; text-align: right; }
+        th:first-child, td:first-child { text-align: left; }
+        .jauge { display: inline-block; width: 8rem; background: #3a3a3a; }
+        .jauge span { display: block; height: .8rem; background: #c0602a; }
+        .erreurs { color: #ff7a6b; }
+    </style>
+</head>
+<body>
+<h1>Ferrum, poste d'extraction</h1>
+
+<table>
+    <thead>
+    <tr><th>Filon</th><th>Minerai</th><th>Réserve (t)</th><th>Extrait (t)</th><th>Reste (t)</th><th>Épuisement</th></tr>
+    </thead>
+    <tbody>
+    {{#filons}}
+    <tr>
+        <td>{{nom}}</td>
+        <td>{{minerai}}</td>
+        <td>{{reserve}}</td>
+        <td data-extrait="{{extrait}}">{{extrait}}</td>
+        <td>{{reste}}</td>
+        <td><span class="jauge"><span style="width: {{pourcentage}}%"></span></span> {{pourcentage}} %</td>
+    </tr>
+    {{/filons}}
+    </tbody>
+</table>
+
+<h2>Déclarer une extraction</h2>
+{{#erreurs.size}}
+<ul class="erreurs">
+    {{#erreurs}}<li>{{.}}</li>{{/erreurs}}
+</ul>
+{{/erreurs.size}}
+<form method="post" action="/mine/extractions">
+    <label>Filon
+        <select name="filon">
+            {{#filons}}<option value="{{id}}"{{#choisi}} selected{{/choisi}}>{{nom}}</option>{{/filons}}
+        </select>
+    </label>
+    <label>Tonnes <input name="tonnes" value="{{tonnes}}" size="6"></label>
+    <button type="submit">Enregistrer</button>
+</form>
+</body>
+</html>

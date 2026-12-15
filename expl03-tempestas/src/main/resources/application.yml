@@ -1,0 +1,17 @@
+micronaut:
+  application:
+    name: station-aot1
+  server:
+    port: 8303
+
+station:
+  nom: AOT-1
+  secteur: Orbite basse terrestre
+  niveau-alerte: VERT
+  sondes-au-decollage: 2
+  reacteur:
+    nom: Réacteur à fusion
+    puissance-kw: 5000
+  panneaux:
+    nom: Panneaux solaires
+    puissance-kw: 300

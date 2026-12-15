@@ -1,0 +1,24 @@
+micronaut:
+  application:
+    name: station-aot1
+  server:
+    port: 8304
+
+station:
+  nom: AOT-1
+  secteur: Orbite basse terrestre
+  niveau-alerte: VERT
+  sondes-au-decollage: 2
+  reacteur:
+    nom: Réacteur à fusion
+    puissance-kw: 5000
+  panneaux:
+    nom: Panneaux solaires
+    puissance-kw: 300
+
+# Test Resources démarre MongoDB pour les tests et pour mn:run. Son image par défaut (mongo:8.3.8) refuse de
+# démarrer sur un noyau Linux 6.19 ou plus récent (SERVER-121912), comme celui de Docker Desktop : on la fixe.
+test-resources:
+  containers:
+    mongodb:
+      image-name: mongo:8.2.12

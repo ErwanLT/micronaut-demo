@@ -1,0 +1,73 @@
+micronaut:
+  application:
+    name: station-aot1
+  server:
+    port: 8307
+  http:
+    services:
+      # La baie appelle les sondes voisines à cette adresse. Ici, le simulateur embarqué de la station elle-même.
+      sondes-voisines:
+        url: http://localhost:8307
+        read-timeout: 2s
+  router:
+    static-resources:
+      # La spécification écrite à la compilation, servie telle quelle.
+      swagger:
+        paths: classpath:META-INF/swagger
+        mapping: /swagger/**
+      # La page Swagger UI, générée à côté.
+      swagger-ui:
+        paths: classpath:META-INF/swagger/views/swagger-ui
+        mapping: /swagger-ui/**
+
+# Les archives. Pas d'URL ici : Test Resources démarre PostgreSQL et la fournit (tests et mn:run).
+# Pour le jar, la passer par DATASOURCES_DEFAULT_URL, DATASOURCES_DEFAULT_USERNAME et DATASOURCES_DEFAULT_PASSWORD.
+datasources:
+  default:
+    db-type: postgres
+    dialect: POSTGRES
+    driver-class-name: org.postgresql.Driver
+
+# Flyway applique src/main/resources/db/migration au démarrage.
+flyway:
+  datasources:
+    default:
+      enabled: true
+
+station:
+  nom: AOT-1
+  secteur: Orbite basse terrestre
+  niveau-alerte: VERT
+  sondes-au-decollage: 2
+  sas:
+    quais: 2
+  quarantaine:
+    validite-jours: 30
+  reacteur:
+    nom: Réacteur à fusion
+    puissance-kw: 5000
+  panneaux:
+    nom: Panneaux solaires
+    puissance-kw: 300
+  baie:
+    sondes-suivies: [ALPHA, BETA, GAMMA]
+
+# Le simulateur de sondes voisines (paquet voisinage).
+voisinage:
+  sondes-en-orbite: [ALPHA, BETA, GAMMA, DELTA]
+
+# L'oracle : un modèle local servi par Ollama (ollama pull qwen2.5:3b, 1,9 Go). Essayé ici, qwen2.5:1.5b n'a demandé
+# aucun outil et a inventé ses réponses.
+# Ailleurs : LANGCHAIN4J_OLLAMA_BASE_URL et LANGCHAIN4J_OLLAMA_CHAT_MODEL_MODEL_NAME.
+langchain4j:
+  # Par défaut, chaque service IA reçoit une mémoire de 20 messages partagée par tous les appelants : la question
+  # d'un membre d'équipage repartirait vers le modèle avec celle du suivant. L'oracle répond sans mémoire.
+  chat-memory-store:
+    inmemory:
+      enabled: false
+  ollama:
+    base-url: http://localhost:11434
+    chat-model:
+      model-name: qwen2.5:3b
+      temperature: 0.0
+      timeout: 120s

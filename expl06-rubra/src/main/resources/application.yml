@@ -1,0 +1,9 @@
+# La carte du secteur exploré. Elle vient de la configuration : une autre mission, un autre fichier
+# (MICRONAUT_CONFIG_FILES), sans recompiler.
+rubra:
+  carte:
+    largeur: 5
+    hauteur: 5
+    rochers:
+      - 2,2
+      - 4,3

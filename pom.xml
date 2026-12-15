@@ -40,6 +40,14 @@
         <module>ep13-horloge-mission</module>
         <module>ep14-balises-telemetriques</module>
         <module>ep15-blindage-titane</module>
+        <!-- Les explorations : chacune part d'un épisode du tronc. -->
+        <module>expl01-orbis</module>
+        <module>expl02-ferrum</module>
+        <module>expl03-tempestas</module>
+        <module>expl04-geode</module>
+        <module>expl05-echo</module>
+        <module>expl06-rubra</module>
+        <module>expl07-oracula</module>
     </modules>
 
     <properties>

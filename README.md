@@ -41,9 +41,13 @@ micronaut-demo/
 ├── ep02-tableau-de-bord/
 ├── …
 ├── ep15-blindage-titane/
-├── expl01-orbis/        (à venir)
-├── …
-└── expl07-oracula/      (à venir)
+├── expl01-orbis/
+├── expl02-ferrum/
+├── expl03-tempestas/
+├── expl04-geode/
+├── expl05-echo/
+├── expl06-rubra/
+└── expl07-oracula/
 ```
 
 ### Construire et tester l'ensemble
@@ -64,11 +68,11 @@ Depuis la racine :
 
 Chaque module qui expose une API déclare son propre port (`micronaut.server.port`) : on peut en lancer plusieurs en
 même temps. Les épisodes de la station utilisent `82NN`, les explorations `83NN`. Les modules sans serveur HTTP n'en
-ont pas. Les explorations ne sont pas encore dans le dépôt : leurs ports sont réservés.
+ont pas.
 
 | Port | Module |
 |---|---|
-| — | `ep01-noyau-central`, `ep02-tableau-de-bord`, `ep03-circuits-derivation`, `expl06-rubra` (pas de serveur HTTP ; exploration à venir) |
+| — | `ep01-noyau-central`, `ep02-tableau-de-bord`, `ep03-circuits-derivation`, `expl06-rubra` (pas de serveur HTTP) |
 | `8204` | `ep04-sas-amarrage` |
 | `8205` | `ep05-quarantaine` |
 | `8206` | `ep06-manuel-de-bord` |
@@ -81,12 +85,12 @@ ont pas. Les explorations ne sont pas encore dans le dépôt : leurs ports sont 
 | `8213` | `ep13-horloge-mission` |
 | `8214` | `ep14-balises-telemetriques` |
 | `8215` | `ep15-blindage-titane` |
-| `8301` | `expl01-orbis` (à venir) |
-| `8302` | `expl02-ferrum` (à venir) |
-| `8303` | `expl03-tempestas` (à venir) |
-| `8304` | `expl04-geode` (à venir) |
-| `8305` | `expl05-echo` (à venir) |
-| `8307` | `expl07-oracula` (à venir) |
+| `8301` | `expl01-orbis` |
+| `8302` | `expl02-ferrum` |
+| `8303` | `expl03-tempestas` |
+| `8304` | `expl04-geode` |
+| `8305` | `expl05-echo` |
+| `8307` | `expl07-oracula` |
 
 ### Ce que la CI couvre, et ce qu'elle ne couvre pas
 
@@ -134,19 +138,19 @@ une technologie à part, sans l'embarquer définitivement à bord.
 
 ## Les explorations
 
-*Modules et articles à venir : aucune exploration n'est encore dans le dépôt.*
+*Articles à venir.* Chaque exploration part d'un épisode du tronc et vit dans son propre module.
 
 La station envoie une mission sur une planète. Chaque exploration part d'un épisode de la station et n'y revient pas.
 
 | Exploration | Part de | Planète | Titre envisagé | Concept Micronaut et angle technique |
 |---|---|---|---|---|
-| Expl. 1 | Ép. 9 | Orbis, la planète-bibliothèque | Interroger des archives extraterrestres à la carte | GraphQL avec `micronaut-graphql` : schéma, requêtes, mutations, résolution du N+1 par lot. |
-| Expl. 2 | Ép. 9 | Ferrum, l'avant-poste minier | Afficher l'état de la mine sur le terminal du poste | Rendu côté serveur avec Micronaut Views (templates, formulaires). |
-| Expl. 3 | Ép. 4 | Tempestas, la planète des orages | Garder le contact sous la tempête | Temps réel : WebSocket (`@ServerWebSocket`) et Server-Sent Events. |
-| Expl. 4 | Ép. 4 | Géode, la planète aux échantillons | Ranger des prélèvements qui ne se ressemblent pas | Micronaut Data MongoDB : documents, sous-documents, requêtes dérivées et Test Resources. |
-| Expl. 5 | Ép. 9 | Écho, la lune relais | Transmettre sans attendre de réponse | Messaging avec Micronaut Kafka : `@KafkaClient`, `@KafkaListener`, reprise sur erreur et Test Resources. |
-| Expl. 6 | Ép. 1 | Rubra, la planète rouge | Piloter le rover au clavier | Application en ligne de commande avec Micronaut Picocli. |
-| Expl. 7 | Ép. 9 | Oracula, la planète des ruines | Consulter l'oracle des ruines | Micronaut LangChain4j : service IA déclaratif, outils branchés sur les archives, LLM local avec Ollama. |
+| [Expl. 1](expl01-orbis) | Ép. 9 | Orbis, la planète-bibliothèque | Interroger des archives extraterrestres à la carte | GraphQL avec `micronaut-graphql` : schéma, requêtes, mutations, résolution du N+1 par lot. |
+| [Expl. 2](expl02-ferrum) | Ép. 9 | Ferrum, l'avant-poste minier | Afficher l'état de la mine sur le terminal du poste | Rendu côté serveur avec Micronaut Views (templates, formulaires). |
+| [Expl. 3](expl03-tempestas) | Ép. 4 | Tempestas, la planète des orages | Garder le contact sous la tempête | Temps réel : WebSocket (`@ServerWebSocket`) et Server-Sent Events. |
+| [Expl. 4](expl04-geode) | Ép. 4 | Géode, la planète aux échantillons | Ranger des prélèvements qui ne se ressemblent pas | Micronaut Data MongoDB : documents, sous-documents, requêtes dérivées et Test Resources. |
+| [Expl. 5](expl05-echo) | Ép. 9 | Écho, la lune relais | Transmettre sans attendre de réponse | Messaging avec Micronaut Kafka : `@KafkaClient`, `@KafkaListener`, reprise sur erreur et Test Resources. |
+| [Expl. 6](expl06-rubra) | Ép. 1 | Rubra, la planète rouge | Piloter le rover au clavier | Application en ligne de commande avec Micronaut Picocli. |
+| [Expl. 7](expl07-oracula) | Ép. 9 | Oracula, la planète des ruines | Consulter l'oracle des ruines | Micronaut LangChain4j : service IA déclaratif, outils branchés sur les archives, LLM local avec Ollama. |
 
 ## Pistes envisagées
 
