@@ -1,5 +1,7 @@
 # Épisode 8 : les Boucliers Déflecteurs 🛡️
 
+![Couverture — Épisode 8 : les Boucliers Déflecteurs](cover.jpg)
+
 > *« En orbite, les pannes ne sont pas une exception. Une pluie de météorites coupe une sonde ? La station
 > insiste un peu, puis se protège, et se contente du dernier relevé connu. »*
 
