@@ -1,5 +1,7 @@
 # Épisode 1 : le Noyau Central 🛰️
 
+![Couverture — Épisode 1 : le Noyau Central](cover.jpg)
+
 > *« En cale sèche, avant le premier lancement, chaque câble est déjà tiré et chaque branchement déjà vérifié.
 > Le jour de l'allumage, on ne cherche plus rien : on met sous tension. »*
 
