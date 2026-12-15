@@ -1,5 +1,7 @@
 # Épisode 14 : les Balises Télémétriques 📡
 
+![Couverture — Épisode 14 : les Balises Télémétriques](cover.jpg)
+
 > *« Pour savoir si la station allait bien, il fallait lire ses logs. Désormais, elle émet : des mesures que l'on
 > peut tracer dans le temps, un bulletin de santé, et le parcours de chaque requête à travers ses modules. »*
 
