@@ -91,7 +91,8 @@ ont pas. Les explorations ne sont pas encore dans le dépôt : leurs ports sont 
 ### Ce que la CI couvre, et ce qu'elle ne couvre pas
 
 La CI ([`.github/workflows/build.yml`](.github/workflows/build.yml)) construit et teste chaque module en **mode JVM**,
-à chaque push sur `main` et à chaque pull request. La compilation native GraalVM n'y est pas exécutée (temps de
+à chaque push sur `main` et à chaque pull request. Un job par module, en parallèle : la liste est lue dans le
+`pom.xml` racine. La compilation native GraalVM n'y est pas exécutée (temps de
 build) : elle se lance en local. Comme tout le propos de la série est de se passer de la réflexion, chaque module
 doit pouvoir compiler en natif au fil des épisodes, pas seulement à l'épisode 15 :
 

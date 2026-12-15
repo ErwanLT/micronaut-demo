@@ -1,4 +1,6 @@
-# Construit et teste tous les modules en mode JVM (voir « Ce que la CI couvre » dans le README).
+# Construit et teste chaque module en mode JVM, un job par module (voir « Ce que la CI couvre » dans le README).
+# Les modules ne dépendent que du pom parent : ils tournent en parallèle. La liste est lue dans le pom racine,
+# un module ajouté (épisode ou exploration) entre dans la matrice sans toucher à ce fichier.
 # Docker est disponible sur les runners Ubuntu : Test Resources y démarre PostgreSQL pour les épisodes 9 et suivants.
 name: build
 
@@ -8,9 +10,29 @@ on:
   pull_request:
 
 jobs:
-  verify:
+  modules:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    outputs:
+      liste: ${{ steps.lire.outputs.liste }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Lire les modules du pom racine
+        id: lire
+        run: |
+          liste=$(sed -n 's|.*<module>\(.*\)</module>.*|\1|p' pom.xml | jq -R . | jq -cs .)
+          echo "liste=$liste" >> "$GITHUB_OUTPUT"
+          echo "$liste"
+
+  verify:
+    needs: modules
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        module: ${{ fromJSON(needs.modules.outputs.liste) }}
+    name: ${{ matrix.module }}
     steps:
       - uses: actions/checkout@v4
 
@@ -21,12 +43,12 @@ jobs:
           cache: maven
 
       - name: Construire et tester (JVM)
-        run: ./mvnw -B -ntp clean verify
+        run: ./mvnw -B -ntp -pl ${{ matrix.module }} -am clean verify
 
       - name: Rapports de tests en cas d'échec
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: rapports-surefire
-          path: '**/target/surefire-reports/'
+          name: rapports-surefire-${{ matrix.module }}
+          path: ${{ matrix.module }}/target/surefire-reports/
           retention-days: 7
